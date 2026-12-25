@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Numerické riešenie dynamiky letu drona</title>
+<style>
+:root{--bg:#fff;--sf:#f3f5f9;--tx:#1b2433;--mu:#5b6678;--ac:#1f3a6e;--bd:#d5dbe6;--c1:#c0392b;--c2:#d98a00;--c3:#1f7a4d;--rf:#6b7280;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--sf:#1a2231;--tx:#e8ecf3;--mu:#98a3b8;--ac:#8fb0f0;--bd:#2e3a52;--c1:#ff7b6b;--c2:#f5b43d;--c3:#4fd18b;--rf:#9aa3b2}}
+:root[data-theme="dark"]{--bg:#10151f;--sf:#1a2231;--tx:#e8ecf3;--mu:#98a3b8;--ac:#8fb0f0;--bd:#2e3a52;--c1:#ff7b6b;--c2:#f5b43d;--c3:#4fd18b;--rf:#9aa3b2}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:Georgia,'Times New Roman',serif;display:flex;flex-direction:column}
+.bar{height:3px;background:var(--bd)}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+main{flex:1;min-height:0;position:relative}
+.s{position:absolute;inset:0;overflow:auto;padding:24px clamp(16px,5vw,64px);display:none}
+.s.on{display:block}
+h1{font-size:clamp(22px,3.6vw,38px);line-height:1.2;margin:0 0 8px;color:var(--ac)}
+h2{font-size:clamp(20px,2.8vw,30px);margin:0 0 14px;color:var(--ac);border-bottom:1px solid var(--bd);padding-bottom:6px}
+p,li{font-size:clamp(14px,1.7vw,18px);line-height:1.5}
+.mu{color:var(--mu)}.sm{font-size:13px;color:var(--mu)}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:12px 16px}
+.eq{font-family:'Cambria Math',Georgia,serif;font-style:italic;background:var(--sf);border-left:3px solid var(--ac);padding:8px 12px;margin:8px 0;overflow-x:auto;font-size:clamp(14px,1.7vw,18px)}
+button,select{font:inherit;font-size:14px;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:6px 12px;cursor:pointer}
+button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+label{font-size:14px;display:flex;gap:6px;align-items:center}
+input[type=range]{width:150px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:clamp(12px,1.5vw,16px);width:100%}
+th,td{border:1px solid var(--bd);padding:5px 9px;text-align:left}th{background:var(--sf)}
+svg{width:100%;height:auto;max-height:46vh;background:var(--bg)}
+svg text{fill:var(--mu);font:11px sans-serif}
+.rv{cursor:pointer;background:var(--sf);border:1px dashed var(--ac);border-radius:6px;padding:8px 12px;margin:6px 0}
+.rv .a{display:none;margin-top:6px}.rv.open .a{display:block}
+nav{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 16px;border-top:1px solid var(--bd);background:var(--bg)}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.dots b{width:9px;height:9px;border-radius:50%;background:var(--bd);cursor:pointer}.dots b.on{background:var(--ac)}
+.tip{position:fixed;pointer-events:none;background:var(--tx);color:var(--bg);padding:4px 8px;border-radius:4px;font:12px sans-serif;display:none;z-index:9}
+.k{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:4px}
+</style>
+<style>
+:root{
+  --bg:#f7f9fc;
+  --sf:#eef3f8;
+  --tx:#162033;
+  --mu:#647187;
+  --ac:#174a7e;
+  --bd:#dbe3ed;
+  --c1:#b94a48;
+  --c2:#ca8421;
+  --c3:#147a72;
+  --rf:#8b96a8;
+}
+body{
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 92% 8%,rgba(23,74,126,.055),transparent 22rem),
+    var(--bg);
+}
+.bar{height:4px;background:var(--bd)}
+.bar i{background:linear-gradient(90deg,#174a7e,#147a72)}
+.s{
+  padding:34px clamp(28px,6vw,92px) 44px;
+  background:linear-gradient(135deg,transparent 75%,rgba(23,74,126,.025));
+}
+.s::before{
+  content:"";
+  position:absolute;
+  left:clamp(28px,6vw,92px);
+  right:clamp(28px,6vw,92px);
+  top:16px;
+  height:1px;
+  background:var(--bd);
+}
+h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;letter-spacing:-.035em}
+h1{color:#17365d}
+h2{
+  color:#17365d;
+  font-size:clamp(24px,2.6vw,34px);
+  margin-bottom:22px;
+  padding:0 0 12px 18px;
+  border:0;
+  border-left:5px solid #147a72;
+  border-bottom:1px solid var(--bd);
+  line-height:1.15;
+}
+p,li{font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55}
+p,li{font-size:clamp(15px,1.45vw,18px)}
+.mu{color:var(--mu)}
+.sm{font-size:12.5px;line-height:1.5}
+.g{gap:20px}
+.card{
+  background:rgba(255,255,255,.82);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:18px 20px;
+  box-shadow:0 8px 24px rgba(35,55,85,.055);
+}
+.eq{
+  font-family:"Cambria Math","Times New Roman",serif;
+  color:#17365d;
+  background:#edf3f8;
+  border-left:4px solid #147a72;
+  border-radius:0 8px 8px 0;
+  padding:11px 14px;
+  margin:10px 0 14px;
+  box-shadow:inset 0 0 0 1px rgba(23,74,126,.04);
+}
+button,select{
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:#fff;
+  border:1px solid #cbd6e3;
+  border-radius:7px;
+  min-height:34px;
+  box-shadow:0 2px 7px rgba(35,55,85,.04);
+}
+button.on,button:hover{
+  background:#174a7e;
+  color:#fff;
+  border-color:#174a7e;
+}
+input[type=range]{accent-color:#147a72}
+.row{gap:10px}
+label{font-family:Inter,Segoe UI,Arial,sans-serif}
+table{font-family:Inter,Segoe UI,Arial,sans-serif;border-spacing:0;border-collapse:separate}
+th{
+  background:#174a7e;
+  color:#fff;
+  border:0;
+  padding:9px 10px;
+  font-size:.78em;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+}
+td{border:0;border-bottom:1px solid var(--bd);padding:8px 10px}
+tbody tr:nth-child(even){background:rgba(238,243,248,.55)}
+svg{
+  background:rgba(255,255,255,.72);
+  border:1px solid var(--bd);
+  border-radius:10px;
+  padding:8px;
+  box-shadow:0 8px 24px rgba(35,55,85,.045);
+  max-height:48vh;
+}
+svg text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#647187}
+.rv{
+  background:#eef3f8;
+  border:1px solid var(--bd);
+  border-left:4px solid #147a72;
+  border-radius:8px;
+  padding:12px 14px;
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+}
+nav{
+  background:rgba(247,249,252,.96);
+  border-top:1px solid var(--bd);
+  padding:7px 18px;
+  backdrop-filter:blur(8px);
+}
+.dots b{width:7px;height:7px}
+.dots b.on{width:22px;border-radius:5px;background:#147a72}
+#s1{
+  background:
+    linear-gradient(90deg,rgba(23,74,126,.055) 1px,transparent 1px),
+    linear-gradient(rgba(23,74,126,.055) 1px,transparent 1px),
+    radial-gradient(circle at 88% 28%,rgba(20,122,114,.12),transparent 17rem),
+    var(--bg);
+  background-size:40px 40px,40px 40px,auto,auto;
+}
+#s1 > div{margin:5vh auto 0!important;max-width:980px!important}
+#s1::after{
+  content:"";
+  position:absolute;
+  right:clamp(28px,6vw,92px);
+  bottom:34px;
+  width:120px;
+  height:5px;
+  background:linear-gradient(90deg,#174a7e 0 68%,#147a72 68%);
+  border-radius:4px;
+}
+#s1 h1{
+  max-width:900px;
+  font-size:clamp(36px,4.8vw,58px);
+  line-height:1.08;
+  margin:28px 0 18px!important;
+  color:#17365d;
+}
+#s1 > div > .mu{
+  font-size:13px;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:#174a7e;
+  font-weight:700;
+}
+#s1 > div > p:nth-of-type(2){
+  font-size:16px;
+  color:#526176;
+  margin:0 0 28px;
+}
+#s1 > div > p:nth-of-type(3){
+  background:rgba(255,255,255,.72);
+  border-left:4px solid #147a72;
+  border-radius:8px;
+  display:inline-block;
+  padding:12px 16px;
+  line-height:1.65;
+  box-shadow:0 8px 24px rgba(35,55,85,.055);
+}
+#s1 > div > .sm{
+  max-width:760px;
+  margin-top:20px;
+  color:#7a8698;
+}
+#outl li{margin:8px 0}
+#outl a{text-decoration:none;font-weight:650}
+#mt button{padding:6px 15px}
+@media(max-width:700px){
+  .s{padding:28px 18px 36px}
+  .s::before{left:18px;right:18px}
+  #s1 h1{font-size:34px}
+  #s1 > div{margin:3vh auto 0!important}
+  h2{font-size:24px}
+}
+</style>
+<style>
+:root{
+  --bg:#f2f5f8;
+  --sf:#ffffff;
+  --tx:#101827;
+  --mu:#69758a;
+  --ac:#123b63;
+  --bd:#dce4ec;
+  --c1:#b44c4a;
+  --c2:#b67a24;
+  --c3:#087d73;
+  --navy:#102a43;
+  --teal:#087d73;
+}
+body{
+  font-family:Arial,"Helvetica Neue",sans-serif;
+  background:
+    linear-gradient(118deg,rgba(16,42,67,.028),transparent 38%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+.bar{position:relative;height:5px;background:#dde5ed}
+.bar i{background:linear-gradient(90deg,#123b63 0%,#087d73 100%)}
+.s{
+  padding:44px clamp(38px,6.5vw,112px) 52px;
+  background:
+    linear-gradient(135deg,rgba(16,42,67,.018) 0,transparent 24rem),
+    var(--bg);
+}
+.s:not(#s1)::before{
+  content:"STU · SjF";
+  position:absolute;
+  left:clamp(38px,6.5vw,112px);
+  top:15px;
+  height:auto;
+  width:auto;
+  border:0;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.18em;
+  color:#8995a5;
+  background:none;
+}
+.s:not(#s1)::after{
+  content:attr(id);
+  position:absolute;
+  right:clamp(38px,6.5vw,112px);
+  top:12px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.12em;
+  color:#087d73;
+  border:1px solid #cbd9de;
+  border-radius:999px;
+  padding:4px 9px;
+  background:rgba(255,255,255,.72);
+}
+h1,h2{
+  font-family:Arial,"Helvetica Neue",sans-serif;
+  letter-spacing:-.045em;
+}
+h2{
+  max-width:none;
+  margin:0 0 24px;
+  padding:4px 0 13px 20px;
+  font-size:clamp(25px,2.5vw,36px);
+  color:#102a43;
+  border:0;
+  border-left:6px solid #087d73;
+  border-bottom:1px solid #ccd7e2;
+  line-height:1.1;
+}
+p,li{letter-spacing:-.012em}
+.sm{letter-spacing:.01em}
+.g{gap:22px}
+.card{
+  border:1px solid #dde5ed;
+  border-top:3px solid #123b63;
+  border-radius:4px;
+  background:#fff;
+  box-shadow:0 12px 32px rgba(16,42,67,.08);
+  padding:20px 22px;
+}
+.card b{color:#123b63}
+.eq{
+  color:#102a43;
+  background:
+    linear-gradient(90deg,#edf3f7,#f8fafb);
+  border-left:5px solid #087d73;
+  border-radius:2px;
+  font-size:clamp(15px,1.6vw,19px);
+  padding:12px 16px;
+  box-shadow:0 5px 16px rgba(16,42,67,.05);
+}
+.row{gap:10px}
+button,select{
+  min-height:38px;
+  border:1px solid #cbd6e1;
+  border-radius:4px;
+  color:#102a43;
+  background:#fff;
+  font-weight:650;
+  box-shadow:0 3px 10px rgba(16,42,67,.045);
+  transition:.16s ease;
+}
+button:hover{transform:translateY(-1px)}
+button.on{background:#123b63;border-color:#123b63;color:#fff}
+input[type=range]{accent-color:#087d73}
+.rv{
+  border:1px solid #dce4ec;
+  border-left:5px solid #087d73;
+  border-radius:4px;
+  background:#fff;
+  box-shadow:0 6px 18px rgba(16,42,67,.055);
+  font-family:Arial,"Helvetica Neue",sans-serif;
+  margin:9px 0;
+  padding:14px 16px;
+}
+table{
+  font-family:Arial,"Helvetica Neue",sans-serif;
+  border:1px solid #d8e1ea;
+  border-radius:4px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 8px 22px rgba(16,42,67,.055);
+}
+th{
+  background:#123b63;
+  color:#fff;
+  border:0;
+  border-right:1px solid rgba(255,255,255,.14);
+  font-size:.72em;
+  letter-spacing:.075em;
+  padding:10px 9px;
+  text-transform:uppercase;
+}
+td{
+  border:0;
+  border-right:1px solid #edf1f5;
+  border-bottom:1px solid #e2e8ef;
+  padding:9px 10px;
+}
+svg{
+  border:1px solid #dce5ed;
+  border-radius:4px;
+  background:#fff;
+  box-shadow:0 12px 28px rgba(16,42,67,.07);
+  padding:10px;
+  max-height:47vh;
+}
+nav{
+  height:54px;
+  box-sizing:border-box;
+  background:rgba(248,250,252,.96);
+  border-top:1px solid #ccd7e2;
+  box-shadow:0 -6px 22px rgba(16,42,67,.035);
+  backdrop-filter:blur(12px);
+  padding:8px 22px;
+}
+nav button{min-height:34px;padding:5px 12px}
+.dots b{height:6px;width:6px;background:#bdc7d2}
+.dots b.on{width:26px;border-radius:6px;background:#087d73}
+#s1{
+  background:
+    radial-gradient(circle at 82% 20%,rgba(8,125,115,.11),transparent 21rem),
+    linear-gradient(130deg,#f8fafc 0%,#edf3f7 100%);
+}
+#s1 > div{
+  position:relative;
+  max-width:1040px!important;
+  margin:4vh auto 0!important;
+  padding:10px 0 24px 38px;
+  border-left:1px solid #cbd7e2;
+}
+#s1 h1{
+  max-width:920px;
+  margin:25px 0 20px!important;
+  color:#102a43;
+  font-size:clamp(38px,4.7vw,64px);
+  line-height:.98;
+  letter-spacing:-.055em;
+  font-weight:800;
+}
+#s1 > div > .mu{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#123b63;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+#s1 > div > .mu::before{
+  content:"";
+  display:block;
+  width:42px;
+  height:4px;
+  background:#087d73;
+}
+#s1 > div > p:nth-of-type(2){
+  color:#55647a;
+  font-size:17px;
+  font-weight:600;
+  margin:0 0 26px;
+}
+#s1 > div > p:nth-of-type(3){
+  min-width:370px;
+  border:0;
+  border-top:1px solid #ccd7e2;
+  border-bottom:1px solid #ccd7e2;
+  border-left:5px solid #087d73;
+  border-radius:0;
+  background:rgba(255,255,255,.78);
+  box-shadow:none;
+  padding:12px 18px;
+  font-size:15px;
+  line-height:1.65;
+}
+#s1 > div > .sm{
+  max-width:780px;
+  color:#8793a3;
+  margin-top:22px;
+}
+#s1::after{
+  content:"NUMERICKÁ MATEMATIKA";
+  right:clamp(38px,6.5vw,112px);
+  bottom:38px;
+  width:auto;
+  height:auto;
+  color:#123b63;
+  background:none;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.16em;
+  border:0;
+  border-bottom:3px solid #087d73;
+  border-radius:0;
+  padding:0 0 7px;
+}
+#outl{counter-reset:item}
+#outl li{counter-increment:item;list-style:none;margin:12px 0}
+#outl li::before{
+  content:"0" counter(item);
+  display:inline-block;
+  width:32px;
+  color:#087d73;
+  font-size:.82em;
+  font-weight:800;
+}
+#outl a{text-decoration:none;font-weight:750}
+.flight-sim{
+  margin-top:12px;
+  border:1px solid #dce5ed;
+  border-radius:5px;
+  background:#fff;
+  overflow:hidden;
+  box-shadow:0 9px 24px rgba(16,42,67,.07);
+}
+.flight-head{
+  height:38px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 12px;
+  color:#4c5a6c;
+  font-size:11px;
+  font-weight:800;
+  border-bottom:1px solid #e3e9ef;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+}
+.live-dot{
+  display:inline-block;
+  width:7px;height:7px;
+  margin-right:7px;
+  border-radius:50%;
+  background:#087d73;
+  box-shadow:0 0 0 4px rgba(8,125,115,.10);
+}
+.flight-stage{
+  position:relative;
+  height:170px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#edf4f7 0%,#f8fafc 76%,#e5ecf0 76%,#e5ecf0 100%);
+}
+.flight-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(18,59,99,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(18,59,99,.07) 1px,transparent 1px);
+  background-size:100% 34px,48px 100%;
+}
+.ground-line{position:absolute;left:0;right:0;bottom:24%;height:2px;background:#91a0af}
+.alt-scale{
+  position:absolute;left:10px;top:10px;z-index:4;
+  display:flex;flex-direction:column;
+  color:#7b8898;font-size:9px;text-transform:uppercase;letter-spacing:.08em
+}
+.alt-scale b{color:#123b63;font-size:12px;margin-top:2px}
+.drone{
+  position:absolute;
+  left:50%;bottom:24%;
+  width:64px;height:28px;
+  margin-left:-32px;
+  z-index:3;
+  transform-origin:center;
+  will-change:bottom,left,transform;
+  filter:drop-shadow(0 7px 5px rgba(16,42,67,.20));
+}
+.drone .body{position:absolute;left:24px;top:12px;width:16px;height:10px;border-radius:4px;background:#123b63;box-shadow:inset 0 -3px 0 #087d73}
+.drone .arm{position:absolute;top:16px;width:29px;height:3px;background:#4b5f72}
+.drone .arm-l{left:3px;transform:rotate(18deg)}.drone .arm-r{right:3px;transform:rotate(-18deg)}
+.drone .rotor{position:absolute;top:5px;width:22px;height:5px;border:2px solid #7d8c9d;border-radius:50%;animation:rotor-spin .12s linear infinite}
+.drone .rotor-l{left:-2px}.drone .rotor-r{right:-2px}
+.thrust-beam{
+  position:absolute;left:50%;bottom:24%;z-index:2;
+  width:18px;height:0;margin-left:-9px;
+  background:linear-gradient(180deg,rgba(8,125,115,.48),transparent);
+  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);
+  transform-origin:top;
+  opacity:.75;
+  transition:height .12s ease;
+}
+.flight-readouts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #e3e9ef;border-bottom:1px solid #e3e9ef}
+.flight-readouts div{display:flex;flex-direction:column;padding:8px 12px;border-right:1px solid #e3e9ef}
+.flight-readouts div:last-child{border:0}
+.flight-readouts span{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#8190a1}
+.flight-readouts b{font-size:13px;color:#123b63;margin-top:2px}
+.flight-controls{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.flight-controls button{min-height:32px;height:32px;padding:5px 10px}
+.flight-controls #simReset{width:32px;padding:0}
+.flight-controls input[type=range]{flex:1;width:auto;min-width:100px}
+@keyframes rotor-spin{to{transform:scaleX(.2)}}
+.results-controls{
+  min-height:40px;
+  margin:0 0 14px;
+  padding:7px 10px;
+  gap:9px;
+  border:1px solid #dce5ed;
+  border-radius:4px;
+  background:rgba(255,255,255,.82);
+}
+.results-controls .method-label{margin-left:10px}
+.results-controls label{
+  gap:5px;
+  border:1px solid #e1e8ef;
+  border-radius:3px;
+  padding:5px 8px;
+  font-size:12px;
+  font-weight:650;
+  background:#fff;
+}
+.results-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:16px;
+  align-items:stretch;
+}
+.result-panel{
+  min-width:0;
+  padding:14px;
+  border:1px solid #dce5ed;
+  border-radius:4px;
+  background:#fff;
+  box-shadow:0 8px 22px rgba(16,42,67,.055);
+}
+.chart-panel{display:flex;flex-direction:column}
+.panel-heading{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  padding:1px 2px 10px;
+  border-bottom:1px solid #e5ebf1;
+}
+.panel-heading b{color:#123b63;font-size:14px}
+.panel-heading span{color:#8290a1;font-size:10px;text-align:right}
+.result-panel svg{
+  display:block;
+  width:100%;
+  max-height:40vh;
+  margin:10px auto 8px;
+  padding:6px;
+  box-shadow:none;
+}
+.result-panel .sm{font-size:11px;color:#758397}
+.data-panel{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.data-panel .tw{width:100%;margin-top:0}
+.data-panel table{font-size:12px}
+.data-panel th{font-size:10px;padding:9px 7px}
+.data-panel td{padding:9px 7px}
+.result-note{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:10px 12px;
+  border-left:4px solid #087d73;
+  background:#f0f5f6;
+  color:#526176;
+  font-size:11px;
+  line-height:1.45;
+}
+.result-note b{color:#123b63}
+.data-panel .rv{margin:0;padding:11px 12px}
+.data-panel .rv b{font-size:12px}
+.data-panel .a{font-size:12px;line-height:1.5}
+#s7 .result-panel{min-height:0}
+#s7 .result-panel svg{max-height:42vh}
+#s8 .result-panel,#s9 .result-panel{min-height:0}
+#s8 .data-panel .rv{margin-top:auto}
+#s9 .data-panel .sm{margin-top:auto}
+@media(max-width:850px){
+  .results-layout{grid-template-columns:1fr}
+  .result-panel svg{max-height:38vh}
+  #s7 .result-panel svg{max-height:38vh}
+}
+@media(max-width:600px){
+  .results-controls{align-items:flex-start}
+  .results-controls .method-label{margin-left:0}
+  .results-controls label{font-size:11px}
+  .result-panel{padding:10px}
+  .panel-heading{align-items:flex-start;flex-direction:column;gap:3px}
+  .panel-heading span{text-align:left}
+  .result-panel svg{padding:2px}
+  .data-panel table{min-width:460px}
+}
+#s4 .sim-intro{
+  max-width:860px;
+  margin:0 0 14px;
+  color:#56677b;
+}
+#s4 .sim-settings{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:14px;
+  padding:10px 14px;
+  border:1px solid #dce5ed;
+  background:#fff;
+  color:#66758a;
+  font-size:12px;
+}
+#s4 .sim-settings button{white-space:nowrap}
+#s4 .flight-sim{
+  max-width:980px;
+  margin:0 auto;
+  box-shadow:0 14px 34px rgba(16,42,67,.09);
+}
+#s4 .flight-head{height:46px;padding:0 18px;font-size:12px}
+#s4 .flight-stage{height:min(47vh,410px);min-height:270px}
+#s4 .flight-grid{background-size:100% 48px,64px 100%}
+#s4 .alt-scale{left:18px;top:16px;font-size:10px}
+#s4 .alt-scale b{font-size:15px}
+#s4 .flight-readouts div{padding:14px 18px}
+#s4 .flight-readouts span{font-size:10px}
+#s4 .flight-readouts b{font-size:17px}
+#s4 .flight-controls{padding:12px 16px}
+#s4 .flight-controls button{height:38px;min-height:38px;padding:7px 14px}
+#s4 .flight-controls #simReset{width:38px;padding:0}
+#s4 .sim-footnote{
+  max-width:980px;
+  margin:12px auto 0;
+  color:#78869a;
+  font-size:11px;
+}
+#s4 .sim-footnote b{color:#123b63}
+@media(max-width:600px){
+  #s4 .sim-settings{align-items:flex-start;flex-direction:column}
+  #s4 .flight-stage{height:38vh;min-height:220px}
+}
+#s7 .verification-table{
+  table-layout:fixed;
+  font-size:clamp(13px,1.3vw,16px);
+}
+#s7 .verification-table th:nth-child(1){width:35%}
+#s7 .verification-table th:nth-child(2){width:42%}
+#s7 .verification-table th:nth-child(3){width:23%}
+#s7 .verification-table td{vertical-align:middle;padding:10px 12px}
+#s7 .verification-table td:nth-child(2){text-align:center}
+#s7 .verification-table td:last-child{
+  color:#123b63;
+  font-weight:750;
+  white-space:nowrap;
+}
+.math-rel{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:5px 9px;
+  border:1px solid #dce5ed;
+  border-radius:3px;
+  background:#f4f7fa;
+  color:#102a43;
+  font-family:"Cambria Math","Times New Roman",serif;
+  font-size:clamp(15px,1.65vw,20px);
+  line-height:1.2;
+  white-space:nowrap;
+}
+.math-rel sub{font-size:.65em}
+.fraction{
+  display:inline-grid;
+  grid-template-rows:auto auto;
+  min-width:52px;
+  text-align:center;
+  font-size:.82em;
+  line-height:1.15;
+}
+.fraction span:first-child{border-bottom:1px solid #526176;padding:0 3px 2px}
+.fraction span:last-child{padding:2px 3px 0}
+.radicand{
+  display:inline-block;
+  border-top:1px solid #526176;
+  padding:1px 3px 0;
+  margin-left:-5px;
+}
+.model-layout{
+  grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
+  gap:20px;
+  align-items:start;
+}
+.model-inputs{
+  min-width:0;
+  padding:18px;
+  border:1px solid #dce5ed;
+  border-top:4px solid #123b63;
+  border-radius:4px;
+  background:#fff;
+  box-shadow:0 10px 26px rgba(16,42,67,.06);
+}
+.model-equations .eq{margin:0 0 9px}
+.model-equations .eq:last-of-type{margin-bottom:0}
+.model-desc{
+  margin:12px 0;
+  padding:8px 10px;
+  border-left:3px solid #087d73;
+  background:#f3f7f8;
+}
+.model-controls{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  margin:0;
+}
+.model-controls label{
+  min-width:0;
+  display:grid;
+  grid-template-columns:auto minmax(50px,1fr) auto auto;
+  align-items:center;
+  gap:6px;
+  padding:8px;
+  border:1px solid #e1e8ef;
+  border-radius:3px;
+  background:#fbfcfd;
+  font-size:12px;
+}
+.model-controls input[type=range]{width:100%;min-width:0}
+.model-controls label b{color:#123b63;font-size:12px}
+.model-controls label small{color:#78869a}
+.model-controls .cd-control{grid-column:1/-1}
+.model-controls button{grid-column:1/-1;justify-self:start}
+#ro.model-metrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:12px;
+}
+.model-stat{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:10px 11px;
+  border:1px solid #e0e7ee;
+  border-radius:3px;
+  background:#f7f9fb;
+}
+.model-stat span{font-size:10px;color:#78869a}
+.model-stat b{font-size:14px;color:#123b63;line-height:1.3}
+.model-warning{
+  grid-column:1/-1;
+  padding:9px 11px;
+  border-left:3px solid #b67a24;
+  background:#fff8ec;
+  color:#75521e;
+  font-size:11px;
+  line-height:1.4;
+}
+.model-chart{min-width:0}
+.model-chart svg{max-height:53vh}
+@media(max-width:700px){
+  #s7 .verification-table{min-width:650px}
+  .model-layout{grid-template-columns:1fr}
+  .model-chart svg{max-height:40vh}
+}
+@media(max-width:480px){
+  .model-inputs{padding:12px}
+  .model-controls{grid-template-columns:1fr}
+  .model-controls .cd-control,.model-controls button{grid-column:1}
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#10151f;--sf:#1a2231;--tx:#e8ecf3;--mu:#98a3b8;--ac:#8fb0f0;--bd:#2e3a52}
+}
+</style></head><body>
+<div class="bar"><i id="pb"></i></div>
+<main>
+<section class="s" id="s1"><div style="max-width:900px;margin:6vh auto 0">
+<p class="mu" style="margin:0">SLOVENSKÁ TECHNICKÁ UNIVERZITA V BRATISLAVE · STROJNÍCKA FAKULTA</p>
+<h1 style="margin-top:24px">Numerické riešenie sústavy obyčajných diferenciálnych rovníc pre dynamiku letu drona</h1>
+<p>Téma projektu: Diferenciálne rovnice · Numerická matematika</p>
+<p><b>Autori:</b> Azzam · Abubakrov<br><b>Vedúca práce:</b> RNDr. Daniela Richtáriková, PhD.<br><b>Akademický rok:</b> 2026/2027</p>
+<p class="sm">Prezentácia je interaktívna: parametre a krok možno meniť na slajdoch 3, 5, 8 a 9; samostatná simulácia letu je na slajde 4. Ovládanie: šípky ← → alebo body dole.</p></div></section>
+
+<section class="s" id="s2"><h2>Ciele práce a osnova</h2><div class="g">
+<div class="card"><b>Cieľ</b><p>Zostaviť a numericky analyzovať zjednodušený model zvislého letu drona a porovnať Eulerovu, Heunovu a klasickú Rungeho–Kuttovu metódu 4. rádu (RK4).</p>
+<b>Kritériá porovnania</b><ul><li>maximálna absolútna chyba E<sub>max</sub></li><li>RMSE výšky a rýchlosti</li><li>výpočtový čas (medián)</li></ul></div>
+<div class="card"><b>Osnova (kliknite na bod)</b><ol id="outl"></ol></div></div></section>
+
+<section class="s" id="s3"><h2>Matematický model (interaktívne)</h2><div class="g model-layout">
+<div class="model-inputs"><div class="model-equations"><div class="eq">m·z″ = T(t) − m·g − c<sub>d</sub>·z′|z′|</div>
+<div class="eq">y₁′ = y₂,  y₂′ = (T(t) − m·g − c<sub>d</sub>·y₂|y₂|) / m,  y(0) = (0, 0)ᵀ</div>
+<p class="sm model-desc">m = 1,2 kg · g = 9,81 m/s²<br>T₁: 0–15 s · T₂: 15–30 s</p></div>
+<div class="row model-controls"><label><span>T₁</span><input type="range" id="pT1" min="8" max="30" step="0.5" value="18"><b id="vT1"></b><small>N</small></label>
+<label><span>T₂</span><input type="range" id="pT2" min="0" max="20" step="0.5" value="6"><b id="vT2"></b><small>N</small></label>
+<label class="cd-control"><span>c<sub>d</sub></span><input type="range" id="pCd" min="0.01" max="0.2" step="0.01" value="0.05"><b id="vCd"></b><small>kg/m</small></label>
+<button id="rst">Pôvodné hodnoty</button></div><div class="model-metrics" id="ro"></div></div>
+<div class="model-chart"><div id="c3"></div><div class="sm">
+(RK4, h = 0,01 s; čiara = zmena ťahu v t = 15 s)</div>
+</div></div></section>
+
+<section class="s" id="s4"><h2>Live simulácia zvislého letu drona</h2>
+<p class="sim-intro">Sledujte zvislý pohyb podľa numerického modelu. Použite prehrávanie alebo posuňte časovú os; výška, rýchlosť a ťah sa aktualizujú počas letu.</p>
+<div class="sim-settings"><span>Scenár vychádza z parametrov modelu na slajde 3.</span><button onclick="go(3)">Upraviť parametre modelu →</button></div>
+<div class="flight-sim" id="sim3">
+  <div class="flight-head">
+    <span><i class="live-dot"></i> Live simulácia letu</span>
+    <span id="simTime">t = 0,00 s</span>
+  </div>
+  <div class="flight-stage" id="flightStage">
+    <div class="alt-scale"><span>výška</span><b id="simAltitude">0,0 m</b></div>
+    <div class="flight-grid"></div>
+    <div class="thrust-beam" id="thrustBeam"></div>
+    <div class="drone" id="drone">
+      <span class="arm arm-l"></span><span class="arm arm-r"></span>
+      <span class="rotor rotor-l"></span><span class="rotor rotor-r"></span>
+      <span class="body"></span>
+    </div>
+    <div class="ground-line"></div>
+  </div>
+  <div class="flight-readouts">
+    <div><span>Výška</span><b id="simZ">0,0 m</b></div>
+    <div><span>Rýchlosť</span><b id="simV">0,00 m/s</b></div>
+    <div><span>Ťah</span><b id="simT">18,0 N</b></div>
+  </div>
+  <div class="flight-controls">
+    <button id="simPlay">▶ Spustiť</button>
+    <button id="simReset" title="Vrátiť do času 0 s">↺</button>
+    <input type="range" id="simSeek" min="0" max="3000" step="1" value="0" aria-label="Čas letu">
+  </div>
+</div>
+<div class="sim-footnote"><b>Model:</b> pohyb zvislý · simulácia 0–30 s · ťah sa mení pri t = 15 s</div></section>
+
+<section class="s" id="s5"><h2>Numerické metódy</h2>
+<div class="row" id="mt"></div><div class="g"><div id="mb" class="card"></div>
+<div><div class="tw"><table><tr><th>Metóda</th><th>f / krok</th><th>Lokálna chyba</th><th>Globálna chyba</th></tr>
+<tr><td>Euler</td><td>1</td><td>O(h²)</td><td>O(h)</td></tr><tr><td>Heun</td><td>2</td><td>O(h³)</td><td>O(h²)</td></tr><tr><td>RK4</td><td>4</td><td>O(h⁵)</td><td>O(h⁴)</td></tr></table></div>
+<p class="sm">Rády platia pre dostatočne hladké riešenie. Pravá strana je nespojitá v t = 15 s, preto sa integrácia v tomto bode delí. Pri polovičnom kroku sa globálna chyba zmenší približne 2ᵖ-krát.</p></div></div></section>
+
+<section class="s" id="s6"><h2>Implementácia vo Wolfram Mathematica (kliknite pre detail)</h2>
+<div class="rv"><b>Delenie integrácie</b><div class="a">Interval sa rieši osobitne na [0, 15] s (T = 18 N) a [15, 30] s (T = 6 N). Koncový stav prvého úseku je počiatočným stavom druhého; žiaden krok neprechádza cez skok ťahu.</div></div>
+<div class="rv"><b>Vlastné procedúry</b><div class="a">EulerSystem, HeunSystem a RK4System vracajú dvojice {tᵢ, yᵢ}; funkcia solveSegment spája oba úseky.</div></div>
+<div class="rv"><b>Referenčné riešenie</b><div class="a">NDSolveValue pre každý úsek zvlášť: AccuracyGoal 12, PrecisionGoal 12, MaxStepSize 0,01 s. Ide o numerickú aproximáciu, nie analytické riešenie.</div></div>
+<div class="rv"><b>Metriky chyby</b><div class="a">E<sub>max</sub> = max |zᵢ − z<sub>ref</sub>(tᵢ)|;  RMSE = √( Σ (zᵢ − z<sub>ref</sub>(tᵢ))² / (N + 1) ). Kroky h = 1; 0,5; 0,1; 0,01 s.</div></div></section>
+
+<section class="s" id="s7"><h2>Verifikácia implementácie</h2>
+<div class="tw"><table class="verification-table"><thead><tr><th>Kontrola</th><th>Vzťah</th><th>Výsledok</th></tr></thead><tbody>
+<tr><td>Zrýchlenie pri v = 0, T = 18 N</td><td><span class="math-rel"><i>a</i><sub>0</sub> = <span class="fraction"><span>18 − m·g</span><span>m</span></span></span></td><td id="v1"></td></tr>
+<tr><td>Limitná rýchlosť stúpania</td><td><span class="math-rel"><i>v</i><sub>∞,↑</sub> = √<span class="radicand">(T₁ − m·g) / c<sub>d</sub></span></span></td><td id="v2"></td></tr>
+<tr><td>Limitná rýchlosť klesania</td><td><span class="math-rel"><i>v</i><sub>∞,↓</sub> = −√<span class="radicand">(m·g − T₂) / c<sub>d</sub></span></span></td><td id="v3"></td></tr>
+<tr><td>Rád konvergencie · Euler</td><td><span class="math-rel"><i>p</i><sub>Euler</sub> = 1</span></td><td id="o1"></td></tr>
+<tr><td>Rád konvergencie · Heun</td><td><span class="math-rel"><i>p</i><sub>Heun</sub> = 2</span></td><td id="o2"></td></tr>
+<tr><td>Rád konvergencie · RK4</td><td><span class="math-rel"><i>p</i><sub>RK4</sub> = 4</span></td><td id="o3"></td></tr>
+</tbody></table></div>
+<p class="sm">Hodnoty sú vypočítané priamo na tomto slajde. Rády: p = ln(E(h₁)/E(h₂)) / ln(h₁/h₂) z hodnôt E<sub>max</sub> (slajd 9); Euler a Heun z h = 0,1 → 0,01 s, RK4 z h = 0,5 → 0,1 s.</p></section>
+
+<section class="s" id="s8"><h2>Interaktívne porovnanie metód</h2>
+<div class="row results-controls"><b>Krok h:</b><span id="hb"></span><b class="method-label">Metódy:</b>
+<label><input type="checkbox" class="mc" value="0" checked>Euler</label><label><input type="checkbox" class="mc" value="1" checked>Heun</label><label><input type="checkbox" class="mc" value="2" checked>RK4</label></div>
+<div class="g results-layout">
+<div class="result-panel chart-panel"><div class="panel-heading"><b>Odchýlka výšky v čase</b><span>Porovnanie s referenčným riešením</span></div><div id="c7"></div><div class="sm">e(t) = z(t) − z<sub>ref</sub>(t) [m] · referencia RK4, h = 0,002 s · prerušovaná čiara označuje zmenu ťahu.</div></div>
+<div class="result-panel data-panel"><div class="panel-heading"><b>Presnosť podľa metódy</b><span>Aktualizuje sa pri zmene výberu</span></div><div class="tw"><table id="t7"></table></div><div class="result-note"><b>Počet krokov: <span id="ns"></span></b><span>Scenár: T₁ = 18 N · T₂ = 6 N · c<sub>d</sub> = 0,05 kg/m</span></div></div>
+</div></section>
+
+<section class="s" id="s9"><h2>Presnosť metód: konvergencia</h2><div class="g results-layout">
+<div class="result-panel chart-panel"><div class="panel-heading"><b>Chyba oproti kroku integrácie</b><span>Graf log–log · menšia chyba je lepšia</span></div><div id="c8"></div>
+<div class="sm">Sklon kriviek zodpovedá rádu p; ukážte na body pre hodnoty.</div></div>
+<div class="result-panel data-panel"><div class="panel-heading"><b>Maximálna chyba výšky</b><span>E<sub>max</sub> [m] · podľa kroku h</span></div><div class="tw"><table><tr><th>h [s]</th><th>Euler</th><th>Heun</th><th>RK4</th></tr>
+<tr><td>1</td><td>3,97</td><td>2,69</td><td>0,0947</td></tr><tr><td>0,5</td><td>1,80</td><td>0,436</td><td>0,00414</td></tr>
+<tr><td>0,1</td><td>0,331</td><td>0,0124</td><td>4,90·10⁻⁶</td></tr><tr><td>0,01</td><td>0,0324</td><td>1,16·10⁻⁴</td><td>9,93·10⁻⁸</td></tr></table></div>
+<div class="rv"><b>Interpretácia výsledku</b><div class="a">Pri zmenšovaní kroku klesá chyba. RK4 dosahuje najmenšiu chybu, pričom odchýlka od ideálneho rádu pri najmenšom kroku môže súvisieť s hladkosťou člena v|v| a presnosťou referencie. Overenie vyžaduje prísnejšiu referenciu.</div></div></div></div></section>
+
+<section class="s" id="s10"><h2>Výpočtový čas a efektívnosť</h2><div class="g results-layout">
+<div class="result-panel chart-panel"><div class="panel-heading"><b>Presnosť verzus výpočtový čas</b><span>Poloha bodu vyjadruje kompromis</span></div><div id="c9"></div>
+<div class="sm">Čas [ms] vs. E<sub>max</sub> [m] v mierke log–log · dolnej ľavej časti grafu sú rýchlejšie a presnejšie voľby · ukážte na body pre detaily.</div></div>
+<div class="result-panel data-panel"><div class="panel-heading"><b>Čas výpočtu podľa kroku</b><span>Medián v milisekundách</span></div><div class="tw"><table><tr><th>h [s]</th><th>Euler</th><th>Heun</th><th>RK4</th></tr>
+<tr><td>1</td><td>0,496</td><td>0,903</td><td>1,605</td></tr><tr><td>0,5</td><td>0,836</td><td>1,455</td><td>3,062</td></tr>
+<tr><td>0,1</td><td>3,975</td><td>7,451</td><td>12,985</td></tr><tr><td>0,01</td><td>41,722</td><td>70,168</td><td>122,745</td></tr></table>
+ </div><div class="result-note"><b>RK4 · h = 0,5 s: 3,06 ms</b><span>E<sub>max</sub> = 0,0041 m · dobrý kompromis v testovanom scenári</span></div><div class="sm">Časy sa menia podľa hardvéru, verzie Mathematica a zaťaženia systému.</div></div></div></section>
+
+<section class="s" id="s11"><h2>Diskusia, závery a obmedzenia</h2><div class="g">
+<div class="card"><b>Závery</b><ul><li>RK4: najvyššia presnosť, vhodná na offline simulácie a plánovanie.</li><li>Heun: kompromis medzi presnosťou a cenou výpočtu.</li><li>Euler: najjednoduchší, na presnosť vyžaduje malý krok.</li><li>Delenie integrácie v t = 15 s je nutné pre správne spracovanie skoku ťahu; poloha a rýchlosť zostávajú spojité.</li></ul></div>
+<div class="card"><b>Obmedzenia a ďalší postup</b><ul><li>Model: iba zvislý pohyb, predpísaný ťah, konštantný koeficient odporu.</li><li>Referencia je numerická aproximácia; časy závisia od hardvéru.</li><li>Ďalej: 3D model, dynamika motorov, adaptívne metódy, experimentálne overenie.</li></ul></div></div></section>
+
+<section class="s" id="s12"><h2>Literatúra</h2>
+<p class="sm" style="line-height:1.6">[1] GABKOVÁ, J. – RICHTÁRIKOVÁ, D. Základy numerickej matematiky. Bratislava: STU, 2012.<br>[2] BUŠA, J. – PIRČ, V. – SCHRÖTTER, Š. Numerické metódy, pravdepodobnosť a matematická štatistika. Košice: TU, 2006.<br>[3] QUARTERONI, A. – SACCO, R. – SALERI, F. Numerical Mathematics. 2nd ed. Berlin: Springer, 2007.<br>[4] BURDEN, R. L. – FAIRES, J. D. Numerical Analysis. 7th ed. Pacific Grove: Brooks/Cole, 2001.<br>[5] WOLFRAM RESEARCH. NDSolve [online]. Wolfram Language &amp; System Documentation Center.<br>Úplný zoznam je v písomnej práci.</p>
+<div style="text-align:center;margin-top:8vh"><h1>Ďakujem za pozornosť</h1><p>Otázky?</p><p class="sm">Azzam · Abubakrov · STU Bratislava, SjF · Vedúca práce: RNDr. Daniela Richtáriková, PhD.</p></div></section>
+</main>
+<nav><button id="pv">←</button><div class="dots" id="dt"></div><span class="row" style="margin:0"><button id="th" title="Svetlá/tmavá">◐</button><button id="nx">→</button></span></nav>
+<div class="tip" id="tip"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const m=1.2,g=9.81,TT=[18,6],CD=.05;
+const ST=[(f,y,h)=>y.map((v,i)=>v+h*f(y)[i]),
+(f,y,h)=>{const a=f(y),b=f(y.map((v,i)=>v+h*a[i]));return y.map((v,i)=>v+h/2*(a[i]+b[i]))},
+(f,y,h)=>{const a=f(y),b=f(y.map((v,i)=>v+h/2*a[i])),c=f(y.map((v,i)=>v+h/2*b[i])),d=f(y.map((v,i)=>v+h*c[i]));return y.map((v,i)=>v+h/6*(a[i]+2*b[i]+2*c[i]+d[i]))}];
+function run(k,h,T1,T2,cd){let y=[0,0],o=[[0,0,0]],t=0,n=Math.round(15/h);
+for(const T of [T1,T2]){const f=y=>[y[1],(T-m*g-cd*y[1]*Math.abs(y[1]))/m];
+for(let i=1;i<=n;i++){y=ST[k](f,y,h);t=t+h;o.push([t,y[0],y[1]])}}return o}
+const REF=run(2,.002,18,6,CD),RS=Math.round(.5/.002);
+const COL=['var(--c1)','var(--c2)','var(--c3)'],NM=['Euler','Heun','RK4'];
+const nice=(a,b,n=5)=>{const r=(b-a)/n,p=10**Math.floor(Math.log10(r)),c=[1,2,5,10].find(x=>x*p>=r)*p,o=[];for(let v=Math.ceil(a/c)*c;v<=b+1e-9;v+=c)o.push(+v.toFixed(10));return o};
+const fm=v=>Math.abs(v)>=1e4||(v!==0&&Math.abs(v)<.01)?v.toExponential(0):+v.toPrecision(4)+'';
+function plot(el,S,o={}){const W=640,H=360,L=56,Tp=12,B=40,legendItems=S.filter(q=>q.n),legendW=legendItems.length?118:0,R=14+legendW;let X=[],Y=[];S.forEach(s=>s.p.forEach(q=>{X.push(q[0]);Y.push(q[1])}));
+const lx=o.xlog,ly=o.ylog,fx=v=>lx?Math.log10(v):v,fy=v=>ly?Math.log10(v):v;
+let x0=Math.min(...X.map(fx)),x1=Math.max(...X.map(fx)),y0=Math.min(...Y.map(fy)),y1=Math.max(...Y.map(fy));
+if(ly){y0=Math.floor(y0);y1=Math.ceil(y1)}if(lx){x0=Math.floor(x0);x1=Math.ceil(x1)}
+if(!ly){const d=(y1-y0||1)*.06;y0-=d;y1+=d}if(o.y0!==undefined)y0=o.y0;
+const sx=v=>L+(fx(v)-x0)/(x1-x0)*(W-L-R),sy=v=>Tp+(1-(fy(v)-y0)/(y1-y0))*(H-Tp-B);
+let s=`<svg viewBox="0 0 ${W} ${H}">`;
+const tk=(a,b,lg)=>lg?Array.from({length:Math.round(b-a)+1},(_,i)=>10**(a+i)):nice(a,b);
+tk(y0,y1,ly).forEach(v=>{const y=sy(v);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--bd)"/><text x="${L-5}" y="${y+4}" text-anchor="end">${fm(v)}</text>`});
+tk(x0,x1,lx).forEach(v=>{const x=sx(v);s+=`<line x1="${x}" x2="${x}" y1="${Tp}" y2="${H-B}" stroke="var(--bd)"/><text x="${x}" y="${H-B+14}" text-anchor="middle">${fm(v)}</text>`});
+if(o.vl!==undefined)s+=`<line x1="${sx(o.vl)}" x2="${sx(o.vl)}" y1="${Tp}" y2="${H-B}" stroke="var(--rf)" stroke-dasharray="4 3"/>`;
+if(o.ref)o.ref.forEach(r=>{s+=`<line x1="${sx(r[0])}" y1="${sy(r[1])}" x2="${sx(r[2])}" y2="${sy(r[3])}" stroke="var(--rf)" stroke-dasharray="5 4"/><text x="${sx(r[2])-4}" y="${sy(r[3])-5}" text-anchor="end">${r[4]}</text>`});
+S.forEach(q=>{s+=`<polyline fill="none" stroke="${q.c}" stroke-width="2" points="${q.p.map(v=>sx(v[0]).toFixed(1)+','+sy(v[1]).toFixed(1)).join(' ')}"/>`;
+if(q.d)q.p.forEach((v,i)=>s+=`<circle cx="${sx(v[0])}" cy="${sy(v[1])}" r="5" fill="${q.c}" data-t="${q.n}, h = ${v[2]??v[0]} s: ${v[3]??fm(v[1])}"/>`)});
+if(legendItems.length){const lx=W-legendW+6,lh=legendItems.length*22+14,ly=Tp+(H-Tp-B-lh)/2;
+s+=`<rect x="${lx}" y="${ly}" width="${legendW-12}" height="${lh}" rx="4" fill="var(--bg)" stroke="var(--bd)"/>`;
+legendItems.forEach((q,i)=>{const y=ly+18+i*22;s+=`<line x1="${lx+9}" x2="${lx+25}" y1="${y-4}" y2="${y-4}" stroke="${q.c}" stroke-width="3"/><text x="${lx+31}" y="${y}" font-size="10" font-weight="600">${q.n}</text>`})}
+s+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">${o.xl||''}</text><text x="12" y="${H/2}" transform="rotate(-90 12 ${H/2})" text-anchor="middle">${o.yl||''}</text></svg>`;
+$(el).innerHTML=s;$$(el+' circle').forEach(c=>{c.onmouseenter=c.onmousemove=e=>{const t=$('#tip');t.textContent=c.dataset.t;t.style.display='block';t.style.left=e.clientX+12+'px';t.style.top=e.clientY+12+'px'};c.onmouseleave=()=>$('#tip').style.display='none'})}
+/* slide 3 */
+const sl=['pT1','pT2','pCd'],D3=[18,6,.05];
+let simData=null,simFrame=null,simRunning=false,simTime=0;
+function simToTime(seconds){
+  if(!simData)return;
+  const idx=Math.max(0,Math.min(simData.length-1,Math.round(seconds/0.01)));
+  const r=simData[idx],maxZ=Math.max(...simData.map(v=>v[1]),1);
+  const stage=$('#flightStage'),drone=$('#drone');
+  const z=Math.max(0,r[1]);
+  const bottom=24+(z/maxZ)*58;
+  drone.style.left='50%';
+  drone.style.bottom=bottom+'%';
+  drone.style.transform='none';
+  $('#simSeek').value=Math.round(seconds*100);
+  $('#simTime').textContent='t = '+seconds.toFixed(2).replace('.',',')+' s';
+  $('#simZ').textContent=z.toFixed(1).replace('.',',')+' m';
+  $('#simAltitude').textContent=z.toFixed(1).replace('.',',')+' m';
+  $('#simV').textContent=r[2].toFixed(2).replace('.',',')+' m/s';
+  const thrust=seconds<=15?+$('#pT1').value:+$('#pT2').value;
+  $('#simT').textContent=thrust.toFixed(1).replace('.',',')+' N';
+  $('#thrustBeam').style.height=(thrust/m/20*90).toFixed(0)+'px';
+  if(seconds>=30&&!simRunning){
+    $('#simPlay').textContent='↻ Opakovať';
+  }
+}
+function stopSimulation(){
+  simRunning=false;
+  if(simFrame)cancelAnimationFrame(simFrame);
+  simFrame=null;
+  $('#simPlay').textContent='▶ Spustiť';
+}
+function startSimulation(){
+  if(simRunning){stopSimulation();return}
+  if(simTime>=30)simTime=0;
+  simRunning=true;
+  $('#simPlay').textContent='Ⅱ Pauza';
+  let last=performance.now();
+  const tick=now=>{
+    if(!simRunning)return;
+    simTime+=((now-last)/1000)*1.25;
+    last=now;
+    if(simTime>=30){
+      simTime=30;simToTime(simTime);
+      simRunning=false;
+      simFrame=null;
+      $('#simPlay').textContent='↻ Opakovať';
+      return;
+    }
+    simToTime(simTime);
+    simFrame=requestAnimationFrame(tick);
+  };
+  simFrame=requestAnimationFrame(tick);
+}
+function u3(){const [a,b,c]=sl.map(i=>+$('#'+i).value);$('#vT1').textContent=a;$('#vT2').textContent=b;$('#vCd').textContent=c;
+const d=run(2,.01,a,b,c);let mx=d[0];d.forEach(r=>{if(r[1]>mx[1])mx=r});const e=d[d.length-1];
+plot('#c3',[{c:'var(--c3)',n:'z(t) [m]',p:d.map(r=>[r[0],r[1]])},{c:'var(--c2)',n:'v(t) [m/s]',p:d.map(r=>[r[0],r[2]])}],{vl:15,xl:'t [s]',yl:'z [m], v [m/s]'});
+const w=m*g;$('#ro').innerHTML=`<div class="model-stat"><span>Tiaž · m·g</span><b>${w.toFixed(3)} N</b></div>
+<div class="model-stat"><span>Počiatočné zrýchlenie</span><b>${((a-w)/m).toFixed(2)} m/s²</b></div>
+<div class="model-stat"><span>Maximálna výška</span><b>${mx[1].toFixed(1)} m · t ≈ ${mx[0].toFixed(1)} s</b></div>
+<div class="model-stat"><span>Stav v čase 30 s</span><b>z = ${e[1].toFixed(1)} m · v = ${e[2].toFixed(2)} m/s</b></div>`+(e[1]<0?'<div class="model-warning">V modeli dron klesá pod z = 0; kontakt so zemou nie je zahrnutý.</div>':'');
+simData=d;
+stopSimulation();
+simTime=0;
+simToTime(0);
+sl.forEach(i=>$('#'+i).oninput=u3);$('#rst').onclick=()=>{sl.forEach((i,k)=>$('#'+i).value=D3[k]);u3()};
+$('#simPlay').onclick=startSimulation;
+$('#simReset').onclick=()=>{stopSimulation();simTime=0;simToTime(0);$('#simPlay').textContent='▶ Spustiť'};
+$('#simSeek').oninput=e=>{
+  stopSimulation();
+  simTime=+e.target.value/100;
+  simToTime(simTime);
+};
+}
+/* slide 4 */
+const MD=[['Euler','yᵢ₊₁ = yᵢ + h·f(tᵢ, yᵢ)','Smernica na začiatku kroku (ľavostranné obdĺžnikové pravidlo). 1 vyhodnotenie f na krok; globálna chyba O(h).'],
+['Heun','k₁ = f(tᵢ, yᵢ)<br>k₂ = f(tᵢ + h, yᵢ + h·k₁)<br>yᵢ₊₁ = yᵢ + h/2·(k₁ + k₂)','Predikcia Eulerom, potom priemer smerníc (lichobežníkové pravidlo). 2 vyhodnotenia f; globálna chyba O(h²).'],
+['RK4','k₁ = f(tᵢ, yᵢ)<br>k₂ = f(tᵢ + h/2, yᵢ + h/2·k₁)<br>k₃ = f(tᵢ + h/2, yᵢ + h/2·k₂)<br>k₄ = f(tᵢ + h, yᵢ + h·k₃)<br>yᵢ₊₁ = yᵢ + h/6·(k₁ + 2k₂ + 2k₃ + k₄)','Štyri pomocné smernice. 4 vyhodnotenia f; globálna chyba O(h⁴), lokálna O(h⁵).']];
+MD.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d[0];b.onclick=()=>{$$('#mt button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#mb').innerHTML=`<div class="eq">${d[1]}</div><p>${d[2]}</p>`};$('#mt').append(b)});$('#mt button').click();
+/* slide 6 */
+const EM=[[3.96779,1.7986,.33073,.0324339],[2.68721,.436137,.0124214,.00011599],[.0947428,.00414191,4.90281e-6,9.92586e-8]],HH=[1,.5,.1,.01];
+const ord=(r,i,j)=>Math.log(r[i]/r[j])/Math.log(HH[i]/HH[j]);const c2=x=>x.toFixed(2).replace('.',',');
+$('#v1').textContent='≈ '+c2((18-m*g)/m)+' m/s²';$('#v2').textContent='≈ '+c2(Math.sqrt((18-m*g)/CD))+' m/s';$('#v3').textContent='≈ '+c2(-Math.sqrt((m*g-6)/CD))+' m/s';
+$('#o1').textContent=c2(ord(EM[0],2,3));$('#o2').textContent=c2(ord(EM[1],2,3));$('#o3').textContent=c2(ord(EM[2],1,2))+' (h = 0,5 → 0,1 s)';
+/* slide 7 */
+let H7=.5;['1','0.5','0.1','0.01'].forEach(h=>{const b=document.createElement('button');b.textContent=h.replace('.',',');b.dataset.h=h;b.onclick=()=>{H7=+h;u7()};$('#hb').append(b)});
+function u7(){$$('#hb button').forEach(b=>b.classList.toggle('on',+b.dataset.h===H7));const ks=$$('.mc').filter(c=>c.checked).map(c=>+c.value),S=[];
+let rows='<tr><th>Metóda</th><th>E<sub>max</sub> z [m]</th><th>RMSE z [m]</th><th>E<sub>max</sub> v [m/s]</th><th>RMSE v [m/s]</th></tr>';
+ks.forEach(k=>{const d=run(k,H7,18,6,CD),st=Math.round(H7/.002);let ez=[],ev=[],pts=[];d.forEach((r,i)=>{const q=REF[i*st],e=r[1]-q[1];ez.push(e);ev.push(r[2]-q[2]);pts.push([r[0],e])});
+const mx=a=>Math.max(...a.map(Math.abs)),rm=a=>Math.sqrt(a.reduce((s,v)=>s+v*v,0)/a.length);
+rows+=`<tr><td style="color:${COL[k]}"><b>${NM[k]}</b></td><td>${fm(mx(ez))}</td><td>${fm(rm(ez))}</td><td>${fm(mx(ev))}</td><td>${fm(rm(ev))}</td></tr>`;S.push({c:COL[k],n:NM[k],p:pts})});
+$('#t7').innerHTML=rows;$('#ns').textContent=Math.round(30/H7);
+if(S.length)plot('#c7',S,{vl:15,xl:'t [s]',yl:'e_z [m]'});else $('#c7').innerHTML='<p class="mu">Vyberte aspoň jednu metódu.</p>'}
+$$('.mc').forEach(c=>c.onchange=u7);
+/* slide 8, 9 */
+function u8(){const S=EM.map((r,k)=>({c:COL[k],n:NM[k],d:1,p:r.map((v,i)=>[HH[i],v,HH[i],v.toPrecision(3)+' m'])}));
+plot('#c8',S,{xlog:1,ylog:1,xl:'h [s]',yl:'E_max [m]'})}
+const TM=[[.496,.836,3.975,41.722],[.903,1.455,7.451,70.168],[1.605,3.062,12.985,122.745]];
+function u9(){plot('#c9',EM.map((r,k)=>({c:COL[k],n:NM[k],d:1,p:r.map((v,i)=>[TM[k][i],v,HH[i],TM[k][i]+' ms, E = '+v.toPrecision(3)+' m'])})).map(s=>({...s,p:s.p.map(q=>[q[0],q[1],q[2],q[3]])})),{xlog:1,ylog:1,xl:'čas [ms]',yl:'E_max [m]'})}
+/* nav */
+const N=12;let cur=1;const dt=$('#dt');
+for(let i=1;i<=N;i++){const b=document.createElement('b');b.onclick=()=>go(i);dt.append(b)}
+const ol=['Matematický model','Live simulácia letu','Numerické metódy','Implementácia a verifikácia','Výsledky: priebeh, presnosť, čas','Diskusia, závery a obmedzenia'],to=[3,4,5,6,8,11];
+ol.forEach((t,i)=>{const l=document.createElement('li');l.innerHTML=`<a href="#s${to[i]}" style="color:var(--ac)">${t}</a>`;$('#outl').append(l)});
+function go(n){const next=Math.max(1,Math.min(N,n));if(next!==cur&&typeof stopSimulation==='function')stopSimulation();cur=next;$$('.s').forEach((s,i)=>s.classList.toggle('on',i+1===cur));$$('.dots b').forEach((b,i)=>b.classList.toggle('on',i+1===cur));
+$('#pb').style.width=cur/N*100+'%';history.replaceState(null,'','#s'+cur);
+({3:u3,4:()=>{if(!simData)u3()},8:u7,9:u8,10:u9})[cur]?.()}
+$('#pv').onclick=()=>go(cur-1);$('#nx').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(['ArrowRight','PageDown',' '].includes(e.key))go(cur+1);if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1)});
+addEventListener('hashchange',()=>go(+location.hash.slice(2)||1));
+$$('.rv').forEach(r=>r.onclick=()=>r.classList.toggle('open'));
+$('#th').onclick=()=>{const r=document.documentElement,d=matchMedia('(prefers-color-scheme:dark)').matches,c=r.dataset.theme||(d?'dark':'light');r.dataset.theme=c==='dark'?'light':'dark';go(cur)};
+go(+location.hash.slice(2)||1);
+</script></body></html>
