@@ -442,6 +442,112 @@ a.channel:hover .arr{transform:translate(4px,-4px)}
   .strip{padding:14px 0}
   .signal .mono{display:none}
 }
+
+/* ============ PRO MAX LAYER ============ */
+:root{--accent-rgb:255,90,20}
+html[data-accent="signal"]{--accent:#2f7bff;--accent-ink:#6ea8ff;--accent-soft:#12233f;--accent-rgb:47,123,255}
+html[data-accent="volt"]{--accent:#b6e61e;--accent-ink:#cdef5e;--accent-soft:#27330a;--accent-rgb:182,230,30}
+body::before{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#2c3038;border:3px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.wrap{max-width:1240px}
+
+/* header extras */
+.accent-switch{display:flex;gap:7px;align-items:center;flex:none}
+.accent-dot{width:17px;height:17px;border:2px solid transparent;background:var(--c);cursor:pointer;padding:0;transition:transform .2s,border-color .2s}
+.accent-dot:hover{transform:scale(1.2)}
+.accent-dot.on{border-color:var(--ink);transform:scale(1.12)}
+.kbd-btn{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 13px;border:2px solid var(--line);background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.08em;cursor:pointer;transition:border-color .2s,color .2s;flex:none}
+.kbd-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.kbd-btn b{border:1px solid var(--line);padding:1px 5px;font-weight:500;color:var(--ink)}
+
+/* hero HUD */
+.hero{padding-top:64px}
+.hero-ghost{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-weight:900;font-stretch:125%;font-size:clamp(90px,15vw,215px);line-height:1;letter-spacing:.01em;color:transparent;-webkit-text-stroke:1px rgba(242,243,245,.07);white-space:nowrap;pointer-events:none;user-select:none;text-transform:uppercase}
+.hero .wrap{position:relative;z-index:1}
+.hero-hud{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.hero-hud b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.hero-hud .hud-dot{color:var(--accent)}
+.crosshair{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;z-index:0}
+.hero:hover .crosshair{opacity:1}
+.crosshair::before,.crosshair::after{content:"";position:absolute;background:rgba(var(--accent-rgb),.28)}
+.crosshair::before{top:0;bottom:0;left:var(--cx,50%);width:1px}
+.crosshair::after{left:0;right:0;top:var(--cy,50%);height:1px}
+.scroll-cue{display:flex;align-items:center;gap:14px;margin-top:34px;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+.scroll-cue .line{width:64px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.scroll-cue .line::after{content:"";position:absolute;inset:0;background:var(--accent);transform:translateX(-100%);animation:cueSlide 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes cueSlide{55%,100%{transform:translateX(100%)}}
+.portrait-frame{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.portrait-col:hover .portrait-frame{transform:translate(-4px,-4px)}
+
+/* about principle banner */
+.manifesto{margin-top:56px;border:2px solid var(--line-strong);border-top:8px solid var(--accent);overflow:hidden;
+  background:linear-gradient(rgba(var(--accent-rgb),.06) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--accent-rgb),.06) 1px,transparent 1px),var(--surface);
+  background-size:52px 52px,52px 52px,auto}
+.manifesto-copy{padding:52px 56px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px 64px;align-items:center}
+.manifesto-copy .mono{color:var(--accent-ink);grid-column:1/-1;margin-bottom:2px}
+.manifesto-copy blockquote{font-size:clamp(26px,3.1vw,40px);font-weight:800;line-height:1.22;text-transform:uppercase;letter-spacing:-.005em}
+.manifesto-copy blockquote em{font-style:normal;color:var(--accent-ink)}
+.manifesto-copy p{color:var(--muted);font-size:15.5px;line-height:1.75;max-width:30em}
+
+/* project schematics */
+.proj-visual{border:1px solid var(--line);background:
+  linear-gradient(rgba(var(--accent-rgb),.07) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(var(--accent-rgb),.07) 1px,transparent 1px),#101216;
+  background-size:26px 26px;padding:18px 14px 10px;margin-bottom:16px}
+.proj-visual svg{width:100%;height:auto;display:block}
+.proj-visual .cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);padding-top:10px;border-top:1px solid var(--line);margin-top:8px}
+.proj-visual .cap i{color:var(--accent);font-style:normal}
+
+/* side rail */
+.rail-nav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:14px}
+.rail-nav a{width:11px;height:11px;border:2px solid #3a3f49;background:transparent;transition:all .25s;position:relative}
+.rail-nav a:hover{border-color:var(--accent)}
+.rail-nav a.active{background:var(--accent);border-color:var(--accent);transform:scale(1.25)}
+.rail-nav a span{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);background:var(--panel);padding:4px 9px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.rail-nav a:hover span{opacity:1}
+
+/* command palette */
+.palette-back{position:fixed;inset:0;z-index:300;background:rgba(6,7,9,.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:12vh 18px 18px}
+.palette-back.open{display:flex}
+.palette{width:min(560px,100%);background:var(--surface);border:2px solid var(--line-strong);box-shadow:16px 16px 0 rgba(0,0,0,.5);animation:popIn .25s cubic-bezier(.22,1,.36,1) both}
+.palette input{width:100%;padding:19px 22px;background:var(--bg);border:none;border-bottom:2px solid var(--line-strong);color:var(--ink);font-family:var(--sans);font-size:17px;outline:none}
+.palette-list{max-height:46vh;overflow:auto;padding:8px}
+.palette-item{display:flex;align-items:center;gap:14px;width:100%;padding:13px 14px;background:none;border:none;color:var(--muted);font-family:var(--sans);font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.palette-item .pk{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-left:auto}
+.palette-item.sel{background:var(--accent);color:#101216}
+.palette-item.sel .pk{color:rgba(16,18,22,.65)}
+.palette-foot{padding:11px 18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:flex;gap:20px;flex-wrap:wrap}
+
+/* footer mega */
+.foot-mega{overflow:hidden;border-top:1px solid var(--line);padding:8px 0 0}
+.foot-mega .mega{font-weight:900;font-stretch:122%;text-transform:uppercase;font-size:clamp(52px,10.5vw,150px);line-height:.95;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(242,243,245,.22);transform:translateY(.18em);transition:color .6s}
+.foot-mega:hover .mega{color:rgba(var(--accent-rgb),.16)}
+.to-top{display:inline-flex;align-items:center;gap:9px;border:2px solid var(--line);padding:10px 16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:all .2s}
+.to-top:hover{border-color:var(--accent);color:var(--accent-ink)}
+
+@media (max-width:1180px){.rail-nav{display:none}}
+@media (max-width:960px){
+  .manifesto-copy{grid-template-columns:1fr;padding:40px 36px}
+  .accent-switch{display:none}
+}
+@media (max-width:600px){
+  .kbd-btn{display:none}
+  .hero-ghost{font-size:24vw}
+  .manifesto-copy{padding:32px 24px;gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .scroll-cue .line::after{animation:none!important}
+  .crosshair{display:none}
+}
+@media print{
+  header,.rail-nav,.palette-back,.strip,.signal,.scroll-cue,form.card,.copy-btn,.to-top{display:none!important}
+  body{background:#fff;color:#111}
+  section{padding:36px 0 0}
+  .reveal{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -460,6 +566,12 @@ a.channel:hover .arr{transform:translate(4px,-4px)}
       <a href="#path" data-i18n="navPath">Path</a>
       <a href="#contact" data-i18n="navContact">Contact</a>
     </nav>
+    <div class="accent-switch" role="group" aria-label="Accent colour" data-i18n-aria="accentAria">
+      <button class="accent-dot on" type="button" data-accent-set="ember" style="--c:#ff5a14" aria-label="Ember orange"></button>
+      <button class="accent-dot" type="button" data-accent-set="signal" style="--c:#2f7bff" aria-label="Signal blue"></button>
+      <button class="accent-dot" type="button" data-accent-set="volt" style="--c:#b6e61e" aria-label="Volt green"></button>
+    </div>
+    <button class="kbd-btn" id="paletteBtn" type="button" aria-label="Open command palette"><b>⌘K</b><span data-i18n="paletteBtn">Menu</span></button>
     <div class="lang-switch" role="group" aria-label="Language / Jazyk">
       <button class="lang-btn on" type="button" data-lang="en" aria-pressed="true">EN</button>
       <button class="lang-btn" type="button" data-lang="sk" aria-pressed="false">SK</button>
@@ -470,6 +582,8 @@ a.channel:hover .arr{transform:translate(4px,-4px)}
 
 <main id="top">
   <div class="hero">
+    <div class="hero-ghost" aria-hidden="true">Automation</div>
+    <div class="crosshair" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
@@ -481,6 +595,12 @@ a.channel:hover .arr{transform:translate(4px,-4px)}
             <a class="btn btn-ghost" href="#about" data-i18n="btnAbout">About me</a>
           </div>
           <p class="status" data-i18n-html="status"><span class="dot"></span> Student, expected 2028 · Open to internships &amp; student roles</p>
+          <div class="hero-hud" aria-hidden="true">
+            <span><span class="hud-dot">▪</span> Bratislava <b id="hudClock">--:--:--</b> CET</span>
+            <span>48.1486° N · 17.1077° E</span>
+            <span>X <b id="hudX">0000</b> · Y <b id="hudY">0000</b></span>
+          </div>
+          <div class="scroll-cue" aria-hidden="true"><span class="line"></span><span data-i18n="scrollCue">Scroll — the system is live below</span></div>
         </div>
         <div class="portrait-col">
           <div class="portrait-frame">
@@ -525,6 +645,13 @@ a.channel:hover .arr{transform:translate(4px,-4px)}
         <div class="principle reveal"><span class="n">/01</span><div><h3 data-i18n="pr1t">Systems, not parts</h3><p data-i18n="pr1p">Control logic, sensing, and software are one system. I design them together, never as separate layers.</p></div></div>
         <div class="principle reveal"><span class="n">/02</span><div><h3 data-i18n="pr2t">Measure before deciding</h3><p data-i18n="pr2p">From machines and signals to dashboards that surface the one signal that matters most.</p></div></div>
         <div class="principle reveal"><span class="n">/03</span><div><h3 data-i18n="pr3t">Built for people</h3><p data-i18n="pr3p">Automation should support the operator — reduce downtime, make performance visible, stay understandable.</p></div></div>
+      </div>
+    </div>
+    <div class="manifesto reveal reveal-s">
+      <div class="manifesto-copy">
+        <p class="mono" data-i18n="maniKicker">Working principle</p>
+        <blockquote data-i18n-html="maniQuote">Discipline is a control loop: <em>measure, adjust, repeat.</em></blockquote>
+        <p data-i18n="maniP">It is how I study — theory, problems, then against the clock — and how I intend to build systems: never open-loop, never guessing when I can measure.</p>
       </div>
     </div>
     <div class="beyond">
@@ -688,12 +815,30 @@ a.channel:hover .arr{transform:translate(4px,-4px)}
   </section>
 </main>
 
+<nav class="rail-nav" aria-label="Section rail">
+  <a href="#about" data-rail="about"><span data-i18n="navAbout">About</span></a>
+  <a href="#skills" data-rail="skills"><span data-i18n="navSkills">Skills</span></a>
+  <a href="#projects" data-rail="projects"><span data-i18n="navProjects">Projects</span></a>
+  <a href="#path" data-rail="path"><span data-i18n="navPath">Path</span></a>
+  <a href="#contact" data-rail="contact"><span data-i18n="navContact">Contact</span></a>
+</nav>
+
+<div class="palette-back" id="paletteBack" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="palette">
+    <input id="paletteInput" type="text" placeholder="Jump to a section, switch language…" data-i18n-ph="palettePh" autocomplete="off">
+    <div class="palette-list" id="paletteList"></div>
+    <div class="palette-foot"><span>↑↓ Navigate</span><span>↵ Open</span><span>Esc Close</span></div>
+  </div>
+</div>
+
 <footer>
   <div class="wrap foot">
     <span class="sig">Ahd Azzam<i>.</i></span>
     <span data-i18n="footRole">Automation &amp; process engineering student · Bratislava</span>
+    <a class="to-top" href="#top"><span data-i18n="toTop">Back to top</span> ↑</a>
     <span>© <span id="year"></span> · <span data-i18n="footBuilt">Designed and built by me</span></span>
   </div>
+  <div class="foot-mega" aria-hidden="true"><div class="mega">Ahd Azzam — Ahd Azzam</div></div>
 </footer>
 
 <script>
@@ -770,6 +915,14 @@ a.channel:hover .arr{transform:translate(4px,-4px)}
       opt1:"Internship / student role",opt2:"Project collaboration",opt3:"Mathematics tutoring",opt4:"Something else",
       fMsgLabel:"Message",fMsgPh:"A few lines about what you have in mind…",
       compose:'Compose email <span aria-hidden="true">↗</span>',
+      accentAria:"Accent colour",paletteBtn:"Menu",palettePh:"Jump to a section, switch language…",
+      scrollCue:"Scroll — the system is live below",
+      maniKicker:"Working principle",
+      maniQuote:"Discipline is a control loop: <em>measure, adjust, repeat.</em>",
+      maniP:"It is how I study — theory, problems, then against the clock — and how I intend to build systems: never open-loop, never guessing when I can measure.",
+      toTop:"Back to top",
+      palGo:"Go to",palAction:"Action",palCopyEmail:"Copy my email",palLang:"Switch language / Jazyk",
+      palAccent:"Cycle accent colour",
       footRole:"Automation & process engineering student · Bratislava",footBuilt:"Designed and built by me"
     },
     sk:{
@@ -837,6 +990,14 @@ pr3t:"Stavané pre ľudí",pr3p:"Automatizácia má operátora podporovať — z
       opt1:"Stáž / študentská pozícia",opt2:"Spolupráca na projekte",opt3:"Doučovanie matematiky",opt4:"Niečo iné",
       fMsgLabel:"Správa",fMsgPh:"Pár riadkov o tom, čo máte na mysli…",
       compose:'Napísať e-mail <span aria-hidden="true">↗</span>',
+      accentAria:"Farba akcentu",paletteBtn:"Menu",palettePh:"Prejsť na sekciu, zmeniť jazyk…",
+      scrollCue:"Posúvajte — systém nižšie žije",
+      maniKicker:"Pracovný princíp",
+      maniQuote:"Disciplína je regulačná slučka: <em>merať, upraviť, opakovať.</em>",
+      maniP:"Takto študujem — teória, úlohy, potom na čas — a takto chcem stavať systémy: nikdy v otvorenej slučke, nikdy hádať, keď môžem merať.",
+      toTop:"Späť hore",
+      palGo:"Prejsť na",palAction:"Akcia",palCopyEmail:"Kopírovať môj e-mail",palLang:"Switch language / Jazyk",
+      palAccent:"Zmeniť farbu akcentu",
       footRole:"Študent automatizácie a procesného inžinierstva · Bratislava",footBuilt:"Navrhol som a vytvoril sám"
     }
   };
@@ -961,6 +1122,15 @@ pr3t:"Stavané pre ľudí",pr3p:"Automatizácia má operátora podporovať — z
      pdf:"https://ahdazzam.github.io/ff/projects/VYKRES_ZOS_AZZAM_OPRAV_2.pdf"}
   ];
 
+  var VISUALS={
+    "01":'<svg viewBox="0 0 260 150" fill="none" stroke="#8d939e" stroke-width="1.4"><path d="M34 132V18M34 132h208" stroke="#3a3f49"/><path d="M34 132C70 128 92 60 128 34c30-22 62-24 114-20" stroke="var(--accent)" stroke-width="2.4"/><path d="M34 132C80 130 120 92 160 66c26-17 52-24 82-26" stroke-dasharray="4 5"/><g stroke="var(--accent)"><path d="M118 22l20 12M138 22l-20 12"/><circle cx="118" cy="20" r="6"/><circle cx="138" cy="20" r="6"/><circle cx="118" cy="36" r="6"/><circle cx="138" cy="36" r="6"/></g><path d="M128 40v34M122 66l6 9 6-9" stroke="var(--accent)"/><text x="196" y="52" fill="#8d939e" font-family="monospace" font-size="10">RK4</text><text x="196" y="76" fill="#8d939e" font-family="monospace" font-size="10">Euler</text><text x="40" y="146" fill="#8d939e" font-family="monospace" font-size="10">t → 30 s</text><text x="8" y="24" fill="#8d939e" font-family="monospace" font-size="10">h(t)</text></svg>',
+    "02":'<svg viewBox="0 0 260 150" fill="none" stroke="#8d939e" stroke-width="1.4"><path d="M14 75h232" stroke-dasharray="10 4 2 4" stroke="#3a3f49"/><rect x="30" y="62" width="52" height="26"/><rect x="82" y="52" width="66" height="46" stroke="var(--accent)" stroke-width="2"/><rect x="148" y="58" width="44" height="34"/><rect x="192" y="66" width="38" height="18"/><path d="M82 40v-12M148 40v-12M82 34h66" /><path d="M88 30l-6 4 6 4M142 30l6 4-6 4" fill="#8d939e"/><path d="M30 112v10M230 112v10M30 118h200"/><text x="104" y="26" fill="#8d939e" font-family="monospace" font-size="10">Ø d</text><text x="112" y="140" fill="#8d939e" font-family="monospace" font-size="10">L</text></svg>',
+    "03":'<svg viewBox="0 0 260 150" fill="none" stroke="#8d939e" stroke-width="1.4"><path d="M16 75h228" stroke-dasharray="10 4 2 4" stroke="#3a3f49"/><path d="M34 75l14-30 16 60 16-60 16 60 16-60 16 60 16-60 16 60 16-60 16 60 14-30" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/><path d="M34 118v10M206 118v10M34 124h172"/><text x="104" y="142" fill="#8d939e" font-family="monospace" font-size="10">L0</text><path d="M222 45h14M222 105h14M229 45v60"/><text x="210" y="34" fill="#8d939e" font-family="monospace" font-size="10">De</text></svg>',
+    "04":'<svg viewBox="0 0 260 150" fill="none" stroke="#8d939e" stroke-width="1.4"><circle cx="92" cy="75" r="52" stroke="var(--accent)" stroke-width="2"/><circle cx="92" cy="75" r="40"/><circle cx="92" cy="75" r="13"/><path d="M92 23v104M40 75h104" stroke-dasharray="10 4 2 4" stroke="#3a3f49"/><circle cx="208" cy="75" r="26"/><circle cx="208" cy="75" r="8"/><path d="M100 26l104 24M100 124l104-24"/><text x="74" y="146" fill="#8d939e" font-family="monospace" font-size="10">Ø D1</text><text x="196" y="146" fill="#8d939e" font-family="monospace" font-size="10">Ø D2</text></svg>',
+    "05":'<svg viewBox="0 0 260 150" fill="none" stroke="#8d939e" stroke-width="1.4"><circle cx="130" cy="75" r="46" stroke="var(--accent)" stroke-width="2"/><circle cx="130" cy="75" r="30"/><circle cx="130" cy="75" r="11"/><g><circle cx="130" cy="38" r="5"/><circle cx="162" cy="57" r="5"/><circle cx="162" cy="93" r="5"/><circle cx="130" cy="112" r="5"/><circle cx="98" cy="93" r="5"/><circle cx="98" cy="57" r="5"/></g><path d="M130 14v122M54 75h152" stroke-dasharray="10 4 2 4" stroke="#3a3f49"/><path d="M186 34l-24 18M186 34h-16M186 34v16" stroke="var(--accent)"/><text x="192" y="30" fill="#8d939e" font-family="monospace" font-size="10">R2</text></svg>'
+  };
+  var VISUAL_CAP={en:"Schematic — not to scale",sk:"Schéma — nie v mierke"};
+
   var ledger=document.getElementById("ledger");
   var count=document.getElementById("projCount");
 
@@ -984,7 +1154,8 @@ pr3t:"Stavané pre ľudí",pr3p:"Automatizácia má operátora podporovať — z
         +'<div class="proj-body"><div class="proj-inner">'
         +'<span class="spacer"></span>'
         +'<div><p class="desc">'+p.desc[lang]+'</p><div class="tags">'+tags+"</div></div>"
-        +'<dl class="spec">'+spec+pdf+"</dl>"
+        +'<div><div class="proj-visual" aria-hidden="true">'+(VISUALS[p.no]||"")+'<div class="cap"><span>'+VISUAL_CAP[lang]+'</span><i>DWG '+p.no+'</i></div></div>'
+        +'<dl class="spec">'+spec+pdf+"</dl></div>"
         +"</div></div></article>";
     }).join("");
 
@@ -1143,6 +1314,115 @@ pr3t:"Stavané pre ľudí",pr3p:"Automatizácia má operátora podporovať — z
       card.addEventListener("mouseleave",function(){card.style.transform="";});
     });
   }
+
+  /* ===== PRO MAX: live clock + HUD ===== */
+  var hudClock=document.getElementById("hudClock");
+  function tickClock(){
+    try{
+      hudClock.textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Bratislava",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());
+    }catch(e){hudClock.textContent=new Date().toLocaleTimeString("en-GB");}
+  }
+  tickClock();setInterval(tickClock,1000);
+
+  var heroEl=document.querySelector(".hero");
+  var crosshair=document.querySelector(".crosshair");
+  var hudX=document.getElementById("hudX"),hudY=document.getElementById("hudY");
+  if(window.matchMedia("(pointer: fine)").matches){
+    heroEl.addEventListener("mousemove",function(e){
+      var r=heroEl.getBoundingClientRect();
+      var x=e.clientX-r.left,y=e.clientY-r.top;
+      crosshair.style.setProperty("--cx",x+"px");
+      crosshair.style.setProperty("--cy",y+"px");
+      hudX.textContent=String(Math.round(x)).padStart(4,"0");
+      hudY.textContent=String(Math.round(y)).padStart(4,"0");
+    });
+  }
+
+  /* ===== accent themes ===== */
+  var ACCENTS=["ember","signal","volt"];
+  function setAccent(name){
+    if(name==="ember")root.removeAttribute("data-accent");
+    else root.setAttribute("data-accent",name);
+    document.querySelectorAll(".accent-dot").forEach(function(d){
+      d.classList.toggle("on",d.getAttribute("data-accent-set")===name);
+    });
+  }
+  document.querySelectorAll(".accent-dot").forEach(function(d){
+    d.addEventListener("click",function(){setAccent(d.getAttribute("data-accent-set"));});
+  });
+
+  /* ===== side rail ===== */
+  var railLinks={};
+  document.querySelectorAll(".rail-nav a").forEach(function(a){railLinks[a.getAttribute("data-rail")]=a;});
+  var railObs=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        Object.keys(railLinks).forEach(function(k){railLinks[k].classList.toggle("active",k===en.target.id);});
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  Object.keys(railLinks).forEach(function(id){
+    var el=document.getElementById(id);if(el)railObs.observe(el);
+  });
+
+  /* ===== command palette ===== */
+  var palBack=document.getElementById("paletteBack");
+  var palInput=document.getElementById("paletteInput");
+  var palList=document.getElementById("paletteList");
+  var palItems=[],palSel=0;
+  function paletteData(){
+    var t=I18N[lang];
+    function go(id,label){return{label:label,kind:t.palGo,run:function(){document.getElementById(id).scrollIntoView({behavior:reducedMotion?"auto":"smooth"});}};}
+    return[
+      go("about",t.navAbout),go("skills",t.navSkills),go("projects",t.navProjects),
+      go("path",t.navPath),go("contact",t.navContact),
+      {label:t.palCopyEmail,kind:t.palAction,run:function(){document.getElementById("copyEmail").click();}},
+      {label:t.palLang,kind:t.palAction,run:function(){applyLang(lang==="en"?"sk":"en",true);}},
+      {label:t.palAccent,kind:t.palAction,run:function(){
+        var cur=root.getAttribute("data-accent")||"ember";
+        setAccent(ACCENTS[(ACCENTS.indexOf(cur)+1)%ACCENTS.length]);
+      }}
+    ];
+  }
+  function paletteRender(){
+    var q=palInput.value.trim().toLowerCase();
+    palItems=paletteData().filter(function(it){return it.label.toLowerCase().indexOf(q)>-1;});
+    if(palSel>=palItems.length)palSel=0;
+    palList.innerHTML=palItems.map(function(it,i){
+      return '<button type="button" class="palette-item'+(i===palSel?" sel":"")+'" data-i="'+i+'">'+it.label+'<span class="pk">'+it.kind+"</span></button>";
+    }).join("");
+    palList.querySelectorAll(".palette-item").forEach(function(el){
+      el.addEventListener("click",function(){paletteRun(+el.getAttribute("data-i"));});
+      el.addEventListener("mousemove",function(){
+        palSel=+el.getAttribute("data-i");
+        palList.querySelectorAll(".palette-item").forEach(function(x,j){x.classList.toggle("sel",j===palSel);});
+      });
+    });
+  }
+  function paletteRun(i){
+    var it=palItems[i];if(!it)return;
+    paletteClose();it.run();
+  }
+  function paletteOpen(){
+    palBack.classList.add("open");palInput.value="";palSel=0;paletteRender();
+    setTimeout(function(){palInput.focus();},30);
+  }
+  function paletteClose(){palBack.classList.remove("open");}
+  document.getElementById("paletteBtn").addEventListener("click",paletteOpen);
+  palBack.addEventListener("click",function(e){if(e.target===palBack)paletteClose();});
+  palInput.addEventListener("input",function(){palSel=0;paletteRender();});
+  document.addEventListener("keydown",function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){
+      e.preventDefault();
+      if(palBack.classList.contains("open"))paletteClose();else paletteOpen();
+      return;
+    }
+    if(!palBack.classList.contains("open"))return;
+    if(e.key==="Escape")paletteClose();
+    else if(e.key==="ArrowDown"){e.preventDefault();palSel=Math.min(palSel+1,palItems.length-1);paletteRender();}
+    else if(e.key==="ArrowUp"){e.preventDefault();palSel=Math.max(palSel-1,0);paletteRender();}
+    else if(e.key==="Enter"){e.preventDefault();paletteRun(palSel);}
+  });
 })();
 </script>
 </body>
