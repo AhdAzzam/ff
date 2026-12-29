@@ -76,6 +76,49 @@ def load_i18n():
     return json.loads("".join(out))
 
 
+def load_pairs():
+    """English->Slovak string pairs from the bilingual data in app.js
+    (PROJECTS, DRAWFIG, metric labels), for the static project ledger."""
+    js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+    pairs = {}
+
+    def unq(s):
+        return json.loads('"' + s + '"')
+
+    # {en:"...", sk:"..."} and desc:{en:"...",\n sk:"..."}
+    for en_s, sk_s in re.findall(
+            r'\ben:"((?:\\.|[^"\\])*)"\s*,\s*sk:"((?:\\.|[^"\\])*)"', js):
+        pairs[unq(en_s)] = unq(sk_s)
+    # spec/tags arrays: en:[...], sk:[...] (strings paired in order;
+    # spec rows are nested arrays, hence the \]\] terminator variant)
+    for en_arr, sk_arr in re.findall(
+            r'\ben:\[\[(.*?)\]\]\s*,\s*sk:\[\[(.*?)\]\]', js, flags=re.S):
+        en_items = re.findall(r'"((?:\\.|[^"\\])*)"', en_arr)
+        sk_items = re.findall(r'"((?:\\.|[^"\\])*)"', sk_arr)
+        if len(en_items) == len(sk_items):
+            for en_s, sk_s in zip(en_items, sk_items):
+                pairs[unq(en_s)] = unq(sk_s)
+    for en_arr, sk_arr in re.findall(
+            r'\ben:\[([^\]]*)\]\s*,\s*sk:\[([^\]]*)\]', js):
+        en_items = re.findall(r'"((?:\\.|[^"\\])*)"', en_arr)
+        sk_items = re.findall(r'"((?:\\.|[^"\\])*)"', sk_arr)
+        # spec rows are nested arrays; flatten both sides the same way
+        if len(en_items) == len(sk_items):
+            for en_s, sk_s in zip(en_items, sk_items):
+                pairs[unq(en_s)] = unq(sk_s)
+    # (lang==="sk"?"...":"...") ternaries in render()
+    for sk_s, en_s in re.findall(
+            r'lang==="sk"\?"((?:\\.|[^"\\])*)":"((?:\\.|[^"\\])*)"', js):
+        pairs[unq(en_s)] = unq(sk_s)
+    # Labels that only exist in the static ledger snapshot / I18N
+    pairs.update({
+        "Drawing (PDF) ↗": "Výkres (PDF) ↗",
+        "Length": "Dĺžka",
+        "405.5": "405,5",
+    })
+    return {k: v for k, v in pairs.items() if k and k != v}
+
+
 def translate_body(text, sk):
     # data-i18n: plain-text content
     def sub_text(m):
@@ -123,6 +166,17 @@ def translate_body(text, sk):
         '<span class="w"><span style="--wd:.16s">Modelovať.</span></span> '
         '<em><span class="w"><span style="--wd:.30s">Rozhodnúť.</span></span> '
         '<span class="w"><span style="--wd:.38s">Hýbať sa.</span></span></em>')
+
+    # Static project ledger (Work page): swap English project strings
+    # for their Slovak counterparts from app.js.
+    for en_s, sk_s in sorted(load_pairs().items(),
+                             key=lambda kv: -len(kv[0])):
+        text = text.replace(en_s, sk_s)
+        text = text.replace(html.escape(en_s, quote=False),
+                            html.escape(sk_s, quote=False))
+    if "projShowing" in sk:
+        text = text.replace(">5 of 5<",
+                            ">" + sk["projShowing"].format(a=5, b=5) + "<")
     return text
 
 
