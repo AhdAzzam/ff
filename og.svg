@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#131416"/>
-<rect x="0" y="0" width="1200" height="10" fill="#c9a86a"/>
-<text x="90" y="150" font-family="Helvetica,Arial,sans-serif" font-size="24" letter-spacing="8" fill="#c9a86a">◆ AUTOMATION ENGINEERING · BRATISLAVA</text>
-<text x="86" y="330" font-family="Georgia,serif" font-size="150" fill="#f2ead9">Ahd <tspan font-style="italic" fill="#c9a86a">Azzam</tspan></text>
-<rect x="90" y="380" width="420" height="2" fill="#c9a86a"/>
-<text x="90" y="450" font-family="Helvetica,Arial,sans-serif" font-size="32" fill="#d8d0bd">CATIA design · numerical modelling · documented work</text>
-<text x="90" y="540" font-family="Helvetica,Arial,sans-serif" font-size="24" letter-spacing="4" fill="#a49d8c">AHDAZZAM.GITHUB.IO/FF</text>
+<rect width="1200" height="630" fill="#101114"/>
+<rect x="0" y="0" width="1200" height="10" fill="#ff6b2c"/>
+<text x="90" y="150" font-family="Helvetica,Arial,sans-serif" font-size="24" letter-spacing="8" fill="#ff6b2c">— AUTOMATION ENGINEERING · BRATISLAVA</text>
+<text x="86" y="330" font-family="Archivo,Helvetica,Arial,sans-serif" font-weight="900" font-size="150" fill="#f2f2f0">AHD <tspan fill="#ff6b2c">AZZAM</tspan></text>
+<rect x="90" y="380" width="420" height="5" fill="#ff6b2c"/>
+<text x="90" y="450" font-family="Helvetica,Arial,sans-serif" font-size="32" fill="#c9c9c7">CATIA design · numerical modelling · documented work</text>
+<text x="90" y="540" font-family="Helvetica,Arial,sans-serif" font-size="24" letter-spacing="4" fill="#9d9d9a">AHDAZZAM.GITHUB.IO/FF</text>
 </svg>
