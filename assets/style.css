@@ -1793,3 +1793,8 @@ header .bar nav{display:flex;justify-self:center;align-items:center;gap:2px}
 .ig-meta span:last-child{color:#ff6b2c}
 @media(max-width:700px){.ig-grid{grid-template-columns:1fr 1fr 1fr;gap:10px}.ig-meta{padding:8px 10px;font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.ig-card{transition:none}.ig-card:hover{transform:none}}
+
+.learn-grid{grid-template-columns:repeat(4,1fr)}
+.learn-grid .feat-card{min-height:0}
+@media(max-width:1000px){.learn-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.learn-grid{grid-template-columns:1fr}}
