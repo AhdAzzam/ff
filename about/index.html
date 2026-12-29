@@ -36,8 +36,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css?v=navcenter1">
+<style id="intro-css">
+#intro{position:fixed;inset:0;z-index:200;background:#0d0e11;display:grid;place-items:center;pointer-events:none;animation:introOut .35s ease .72s forwards}
+html.intro-skip #intro,html:not(.js) #intro{display:none}
+.intro-box{text-align:center}
+.intro-mono{width:64px;height:64px;margin:0 auto 18px;background:#f2f3f5;color:#0d0e11;display:grid;place-items:center;font:850 24px Archivo,sans-serif;letter-spacing:.06em;position:relative;animation:introUp .45s cubic-bezier(.22,1,.36,1) both}
+.intro-mono::after{content:"";position:absolute;right:0;bottom:0;width:16px;height:16px;background:#ff5a14}
+.intro-name{font:800 15px Archivo,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#f2f3f5;animation:introUp .45s .08s cubic-bezier(.22,1,.36,1) both}
+.intro-sig{display:block;margin:16px auto 0;width:180px;height:26px}
+.intro-sig polyline{fill:none;stroke:#ff5a14;stroke-width:3;stroke-linejoin:miter;stroke-dasharray:320;stroke-dashoffset:320;animation:introDraw .55s .1s ease forwards;filter:drop-shadow(0 0 6px rgba(255,90,20,.8))}
+@keyframes introDraw{to{stroke-dashoffset:0}}
+@keyframes introUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<script>try{if(sessionStorage.getItem("ahd-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-skip")}else{sessionStorage.setItem("ahd-intro","1")}}catch(e){document.documentElement.classList.add("intro-skip")}</script>
 </head>
 <body data-page="about">
+<div id="intro" aria-hidden="true"><div class="intro-box"><div class="intro-mono">AA</div><div class="intro-name">Ahd Azzam</div><svg class="intro-sig" viewBox="0 0 180 26" aria-hidden="true"><polyline points="0,20 45,20 45,6 90,6 90,20 135,20 135,6 180,6"/></svg></div></div>
 <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
 <div class="signal-rail" aria-hidden="true"><i id="signalRail"></i></div>
 <canvas id="bgNet" class="bg-net" aria-hidden="true"></canvas>
