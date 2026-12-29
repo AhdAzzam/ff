@@ -1574,6 +1574,19 @@ nav+.head-actions{margin-left:0}
   .cta-head::after{margin-left:6px}
 }
 @media (prefers-reduced-motion:reduce){.cta-head::after{transition:none}.cta-head:hover::after{transform:none}}
+/* side section rail — engineering tick dots on a hairline, label on hover/active */
+.rail-nav{right:22px;align-items:flex-end;gap:2px}
+.rail-nav::before{content:"";position:absolute;right:8px;top:24px;bottom:24px;width:1px;background:var(--line)}
+.rail-nav a{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:11px;width:auto;height:44px;padding:0 4px;border:none;border-radius:0;background:transparent;transform:none}
+.rail-nav a::after{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:2px solid #565d68;background:var(--bg);transition:border-color .25s,background-color .25s,box-shadow .25s,transform .25s}
+.rail-nav a:hover::after{border-color:var(--accent);transform:scale(1.2)}
+.rail-nav a.active{background:transparent;transform:none}
+.rail-nav a.active::after{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px rgba(255,107,44,.16)}
+.rail-nav a span{position:static;transform:translateX(4px);opacity:0;background:transparent;border:none;border-radius:0;padding:0;font-size:10px;letter-spacing:.2em;color:var(--muted);transition:opacity .25s,transform .25s,color .25s}
+.rail-nav a:hover span,.rail-nav a:focus-visible span,.rail-nav a.active span{opacity:1;transform:translateX(0)}
+.rail-nav a.active span{color:var(--accent)}
+.rail-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.rail-nav a::after,.rail-nav a span{transition:none}}
 </style></head>
 <body>
 <a class="skip-link" href="#projects" data-i18n="skip">Skip to content</a>
