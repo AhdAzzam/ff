@@ -85,8 +85,8 @@ and Slovak; German is in progress.
 │   ├── build_sk.py     # Regenerate the Slovak mirrors from the EN pages
 │   └── generate_og.py  # Generate og.png from og.svg (Pillow)
 ├── favicon.svg
-├── og.svg              # Share image (portrait + identity); raster
-│                       # og.png is generated from it, see Updating
+├── og.svg              # Share-image source (portrait + identity)
+├── 5879989010992664527.jpg  # Live 1200x630 raster share image
 ├── 404.html
 ├── robots.txt
 └── sitemap.xml
@@ -105,10 +105,10 @@ and Slovak; German is in progress.
   `?v=` cache-buster on `assets/style.css` / `assets/app.js` links after
   editing them, so phones fetch the new version immediately, then run
   `python3 tools/build_sk.py` to regenerate the Slovak mirrors.
-- **Share image:** run `python3 tools/generate_og.py` (needs Pillow) to
-  regenerate the 1200x630 raster `og.png` from `og.svg`, then commit /
-  upload `og.png` to the repository root and point `og:image` /
-  `twitter:image` at `https://ahdazzam.github.io/ff/og.png`.
+- **Share image:** `og:image` / `twitter:image` on all six pages point at
+  the live 1200x630 raster `5879989010992664527.jpg`. To refresh it, run
+  `python3 tools/generate_og.py` (needs Pillow), upload the result to the
+  repository root, and update those meta tags to the uploaded file's URL.
 - **Publish:** commit to `main` — GitHub Pages deploys automatically.
 
 ## Links
