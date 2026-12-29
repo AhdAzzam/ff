@@ -204,7 +204,7 @@ pr3t:"Stavané pre ľudí",pr3p:"Zrozumiteľné pre operátora, s menšími pres
     document.querySelectorAll("[data-i18n-html]").forEach(function(el){
       var v=I18N[l][el.getAttribute("data-i18n-html")];if(v!=null)el.innerHTML=v;
     });
-    document.querySelectorAll("[data-cv-link]").forEach(function(el){el.setAttribute("href",el.getAttribute("href").replace(/Ahd-Azzam-CV(-SK)?\.pdf/,l==="sk"?"Ahd-Azzam-CV-SK.pdf":"Ahd-Azzam-CV.pdf"));});
+    document.querySelectorAll("[data-cv-link]").forEach(function(el){var f=l==="sk"?"Ahd-Azzam-CV-SK.pdf":"Ahd-Azzam-CV.pdf";var prefix=el.getAttribute("href").indexOf("../")===0?"../cv/":"cv/";el.setAttribute("href",prefix+f);el.setAttribute("download",f);});
     document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
       var v=I18N[l][el.getAttribute("data-i18n-ph")];if(v!=null)el.setAttribute("placeholder",v);
     });
