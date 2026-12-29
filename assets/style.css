@@ -1492,7 +1492,7 @@ a.channel:hover .arr{transform:translate(3px,-3px)}
 }
 @media (prefers-reduced-motion:reduce){.foot-links a::after,.foot-links .arr,.to-top,.to-top-arrow{transition:none}.to-top:hover .to-top-arrow{transform:none}}
 
-.proj-body{height:auto!important}.lang-switch,.chips,.drone-hint{display:none!important}
+@media print{.proj-body{height:auto!important}.lang-switch,.chips,.drone-hint{display:none!important}}
 /* circular portrait — new cafe photo */
 .portrait-frame{border-radius:50%;aspect-ratio:1/1;overflow:visible}
 .portrait-media{border-radius:50%;overflow:hidden;height:100%}
@@ -1632,3 +1632,20 @@ header nav a.active::after{transform:scaleX(1)}
 .home-cta h2 em{color:var(--accent);font-style:normal}
 @media(max-width:820px){.feat-grid{grid-template-columns:1fr}.home-cta .cta-band{padding:28px}.page-head{padding-top:40px}}
 @media(prefers-reduced-motion:reduce){.feat-card{transition:none}.feat-card:hover{transform:none}}
+
+
+/* language switcher visibility fix (2026-12-29): stray global display:none removed above; keep explicit */
+header .lang-switch{display:flex!important;align-items:center;visibility:visible;opacity:1}
+header .lang-btn{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;visibility:visible;opacity:1}
+@media (max-width:560px){
+  .bar{gap:8px;padding:0 12px}
+  .head-actions{gap:8px}
+  .cta-head{padding:0 14px}
+}
+@media (max-width:380px){
+  .bar{padding:0 10px}
+  .head-actions{gap:4px}
+  .cta-head{padding:0 11px;font-size:11px}
+  .cta-head::after{display:none}
+  .lang-btn{padding:0 4px}
+}
