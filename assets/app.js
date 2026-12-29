@@ -22,7 +22,7 @@
       ctaHead:"Get in touch",
       heroEyebrow:"Automation engineering student",
       lede:"I’m <b>Ahd Azzam</b> — automation engineering student in Bratislava. I design in <b>CATIA</b>, model numerically in <b>Wolfram Mathematica</b>, and teach mathematics.",loop1:"Sense",loop2:"Model",loop3:"Decide",loop4:"Move",
-      btnProjects:'View my work <span aria-hidden="true">→</span>',btnAbout:"About me",
+      btnProjects:'View my work <span aria-hidden="true">→</span>',btnAbout:"About me",btnCV:'Download CV <span aria-hidden="true">↓</span>',
       status:'<span class="dot"></span> Open to internships & student roles',
       portraitAlt:"Portrait of Ahd Azzam",
       plateField:"Field",plateFieldV:"Automation & process engineering",
@@ -103,7 +103,7 @@
       ctaHead:"Napíšte mi",
       heroEyebrow:"Študent automatizácie a informatizácie",
       lede:"Som <b>Ahd Azzam</b> — študent automatizácie v Bratislave. Navrhujem v <b>CATIA</b>, numericky modelujem vo <b>Wolfram Mathematica</b> a doučujem matematiku.",loop1:"Vnímať",loop2:"Modelovať",loop3:"Rozhodnúť",loop4:"Pohyb",
-      btnProjects:'Moje projekty <span aria-hidden="true">↓</span>',btnAbout:"O mne",
+      btnProjects:'Moje projekty <span aria-hidden="true">↓</span>',btnAbout:"O mne",btnCV:'Stiahnuť životopis <span aria-hidden="true">↓</span>',
       status:'<span class="dot"></span> Hľadám stáž / študentskú pozíciu',
       portraitAlt:"Portrét Ahda Azzama",
       plateField:"Oblasť",plateFieldV:"Automatizácia a procesné inžinierstvo",
@@ -204,6 +204,7 @@ pr3t:"Stavané pre ľudí",pr3p:"Zrozumiteľné pre operátora, s menšími pres
     document.querySelectorAll("[data-i18n-html]").forEach(function(el){
       var v=I18N[l][el.getAttribute("data-i18n-html")];if(v!=null)el.innerHTML=v;
     });
+    document.querySelectorAll("[data-cv-link]").forEach(function(el){el.setAttribute("href",el.getAttribute("href").replace(/Ahd-Azzam-CV(-SK)?\.pdf/,l==="sk"?"Ahd-Azzam-CV-SK.pdf":"Ahd-Azzam-CV.pdf"));});
     document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
       var v=I18N[l][el.getAttribute("data-i18n-ph")];if(v!=null)el.setAttribute("placeholder",v);
     });
