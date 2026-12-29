@@ -1051,3 +1051,38 @@ pr3t:"Stavané pre ľudí",pr3p:"Zrozumiteľné pre operátora, s menšími pres
   /* after first paint, so the hero text and portrait win the first frame */
   requestAnimationFrame(function(){requestAnimationFrame(init3D);});
 })();
+
+/* per-page effects helpers (2026-12-29) */
+(function(){
+  "use strict";
+  var page=document.body&&document.body.getAttribute("data-page");
+  if(page==="contact"){
+    var big=document.querySelector(".contact .big");
+    if(big&&!big.querySelector(".fx-rings")){
+      var r=document.createElement("span");r.className="fx-rings";r.setAttribute("aria-hidden","true");
+      r.innerHTML="<i></i><i></i><i></i>";big.appendChild(r);
+    }
+  }
+  if(page==="about"){
+    document.querySelectorAll(".skill").forEach(function(card){
+      card.querySelectorAll("li").forEach(function(li,i){li.style.setProperty("--i",i);});
+    });
+    if("IntersectionObserver" in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add("fx-in");io.unobserve(en.target);}
+      });},{threshold:.25});
+      document.querySelectorAll(".skill").forEach(function(c){io.observe(c);});
+    }else{
+      document.querySelectorAll(".skill").forEach(function(c){c.classList.add("fx-in");});
+    }
+  }
+  if(page==="work"){
+    var ledger=document.getElementById("ledger");
+    document.querySelectorAll(".chip").forEach(function(chip){
+      chip.addEventListener("click",function(){
+        if(!ledger)return;
+        ledger.classList.remove("fx-scan");void ledger.offsetWidth;ledger.classList.add("fx-scan");
+      });
+    });
+  }
+})();

@@ -1649,3 +1649,70 @@ header .lang-btn{display:inline-flex!important;align-items:center;justify-conten
   .cta-head::after{display:none}
   .lang-btn{padding:0 4px}
 }
+
+/* ===== per-page effects (2026-12-29): Work=blueprint, About=path, Contact=signal. Home untouched. ===== */
+/* WORK — engineering blueprint / drawing */
+body[data-page="work"] main{position:relative;background-image:linear-gradient(rgba(255,138,77,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,138,77,.055) 1px,transparent 1px),linear-gradient(rgba(255,138,77,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(255,138,77,.11) 1px,transparent 1px);background-size:24px 24px,24px 24px,120px 120px,120px 120px}
+body[data-page="work"] .sec-head{position:relative}
+body[data-page="work"] .sec-head::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:9px;border-left:2px solid var(--accent);border-right:2px solid var(--accent);background:linear-gradient(var(--accent),var(--accent)) center/100% 1.5px no-repeat;opacity:.75;transform-origin:left;animation:dimDraw 1.1s var(--ease-out,.22,1,.36,1) .25s both}
+@keyframes dimDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+body[data-page="work"] .proj{position:relative;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s,box-shadow .35s}
+body[data-page="work"] .proj::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(100deg,transparent 30%,rgba(255,90,20,.14) 50%,transparent 70%);transform:translateX(-110%);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+body[data-page="work"] .proj:hover,body[data-page="work"] .proj:focus-within{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+body[data-page="work"] .proj:hover::before,body[data-page="work"] .proj:focus-within::before{transform:translateX(110%)}
+body[data-page="work"] .proj .no{transition:color .3s,letter-spacing .3s}
+body[data-page="work"] .proj:hover .no{color:var(--accent);letter-spacing:.3em}
+body[data-page="work"] .chip{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s,border-color .25s}
+body[data-page="work"] .chip:active{transform:scale(.94)}
+body[data-page="work"] .chip.on{animation:chipPop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes chipPop{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+body[data-page="work"] .ledger.fx-scan .proj{animation:rowIn .55s cubic-bezier(.22,1,.36,1) both}
+
+/* ABOUT — path / timeline signal */
+body[data-page="about"] .timeline::after{background:linear-gradient(var(--accent),var(--accent-ink));box-shadow:0 0 12px rgba(255,90,20,.55)}
+body[data-page="about"] .tl-item.in::before{box-shadow:0 0 0 6px rgba(255,90,20,.14)}
+body[data-page="about"] .about-copy .first{position:relative}
+body[data-page="about"] .manifesto{position:relative;overflow:hidden}
+body[data-page="about"] .manifesto::before{content:"";position:absolute;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),transparent);transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.22,1,.36,1) .2s}
+body[data-page="about"] .manifesto.in::before{transform:scaleX(1)}
+body[data-page="about"] .skill{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s}
+body[data-page="about"] .skill:hover{transform:translateY(-4px);border-color:var(--accent)}
+body[data-page="about"] .skill li{position:relative;padding-left:0}
+body[data-page="about"] .skill li::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+body[data-page="about"] .skill.fx-in li::after{transform:scaleX(.32)}
+body[data-page="about"] .skill li:hover::after{transform:scaleX(1)}
+body[data-page="about"] .beyond>div{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+body[data-page="about"] .beyond>div:hover{transform:translateX(6px)}
+
+/* CONTACT — signal / communication */
+body[data-page="contact"] .contact .big{position:relative;display:inline-block}
+body[data-page="contact"] .fx-rings{position:absolute;right:-14px;top:-18px;width:14px;height:14px;pointer-events:none}
+body[data-page="contact"] .fx-rings i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:ringPulse 2.8s ease-out infinite}
+body[data-page="contact"] .fx-rings i:nth-child(2){animation-delay:.9s}
+body[data-page="contact"] .fx-rings i:nth-child(3){animation-delay:1.8s}
+body[data-page="contact"] .fx-rings::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent)}
+@keyframes ringPulse{0%{transform:scale(.4);opacity:.85}100%{transform:scale(4.6);opacity:0}}
+body[data-page="contact"] .channel{transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s}
+body[data-page="contact"] .channel:hover,body[data-page="contact"] .channel:focus-visible{transform:translateX(8px);border-color:var(--accent)}
+body[data-page="contact"] .channel .arr{transition:transform .3s cubic-bezier(.34,1.56,.64,1),color .3s}
+body[data-page="contact"] .channel:hover .arr{transform:translate(3px,-3px) scale(1.25);color:var(--accent)}
+body[data-page="contact"] .field input:focus,body[data-page="contact"] .field textarea:focus,body[data-page="contact"] .field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,90,20,.22),6px 6px 0 var(--accent-soft)}
+body[data-page="contact"] form.card{transition:border-color .35s,box-shadow .35s}
+body[data-page="contact"] form.card:focus-within{border-color:var(--accent);box-shadow:0 0 34px rgba(255,90,20,.16)}
+body[data-page="contact"] .copy-btn.copied{animation:chipPop .45s cubic-bezier(.34,1.56,.64,1)}
+
+@media (max-width:700px){
+ body[data-page="work"] main{background-size:18px 18px,18px 18px,90px 90px,90px 90px}
+ body[data-page="work"] .proj:hover{transform:none}
+ body[data-page="contact"] .fx-rings{right:-4px;top:-14px}
+}
+@media (prefers-reduced-motion:reduce){
+ body[data-page="work"] .sec-head::after{animation:none}
+ body[data-page="work"] .proj,body[data-page="work"] .proj::before,body[data-page="work"] .chip,
+ body[data-page="about"] .manifesto::before,body[data-page="about"] .skill,body[data-page="about"] .skill li::after,body[data-page="about"] .beyond>div,
+ body[data-page="contact"] .channel,body[data-page="contact"] .channel .arr,body[data-page="contact"] form.card{transition:none}
+ body[data-page="work"] .proj:hover,body[data-page="about"] .skill:hover,body[data-page="about"] .beyond>div:hover,body[data-page="contact"] .channel:hover{transform:none}
+ body[data-page="work"] .chip.on,body[data-page="contact"] .copy-btn.copied{animation:none}
+ body[data-page="contact"] .fx-rings i{animation:none;opacity:.35;transform:scale(2.2)}
+ body[data-page="about"] .skill.fx-in li::after{transform:scaleX(.32)}
+}
