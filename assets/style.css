@@ -1783,3 +1783,13 @@ header .bar nav{display:flex;justify-self:center;align-items:center;gap:2px}
   header .bar nav{grid-area:nav;justify-self:center}
   header.scrolled .bar{height:auto}
 }
+
+/* Latest Instagram */
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ig-card{display:block;border:1px solid var(--line,#26272c);border-radius:14px;overflow:hidden;background:var(--card,#17181c);text-decoration:none;transition:transform .35s ease,border-color .35s ease}
+.ig-card:hover,.ig-card:focus-visible{transform:translateY(-6px);border-color:#ff6b2c}
+.ig-card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.ig-meta{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-family:var(--mono,monospace);font-size:.82rem;color:var(--muted,#9d9d9a)}
+.ig-meta span:last-child{color:#ff6b2c}
+@media(max-width:700px){.ig-grid{grid-template-columns:1fr 1fr 1fr;gap:10px}.ig-meta{padding:8px 10px;font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.ig-card{transition:none}.ig-card:hover{transform:none}}
