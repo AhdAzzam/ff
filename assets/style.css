@@ -1804,3 +1804,6 @@ header .bar nav{display:flex;justify-self:center;align-items:center;gap:2px}
 .share-btn:hover,.share-btn:focus-visible{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
 .share-copied{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.share-btn{transition:none}.share-btn:hover{transform:none}}
+
+/* Language switcher links (EN / SK counterpart pages) */
+a.lang-btn{display:inline-grid;place-items:center;text-decoration:none}

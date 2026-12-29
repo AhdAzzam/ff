@@ -6,7 +6,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ahdazzam.github.io/ff/">
 <link rel="alternate" hreflang="en" href="https://ahdazzam.github.io/ff/">
-<link rel="alternate" hreflang="sk" href="https://ahdazzam.github.io/ff/?lang=sk">
+<link rel="alternate" hreflang="sk" href="https://ahdazzam.github.io/ff/sk/">
 <link rel="alternate" hreflang="x-default" href="https://ahdazzam.github.io/ff/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="sk_SK">
@@ -31,11 +31,11 @@
 <meta name="twitter:title" content="Ahd Azzam — Automation Engineering Student">
 <meta name="twitter:description" content="Ahd Azzam, automation engineering student in Bratislava. CATIA design and numerical modelling in Wolfram Mathematica.">
 <meta name="twitter:image" content="https://ahdazzam.github.io/ff/og.svg">
-<script>document.documentElement.classList.add("js");try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("ahd-lang");if(l==="sk"||l==="en")document.documentElement.lang=l;}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var p=location.pathname.replace(/index\.html$/,""),isSk=/(^|\/)sk(\/|$)/.test(p),l=new URLSearchParams(location.search).get("lang");if(l==="sk"&&!isSk){location.replace((/\/(work|about)\/$/.test(p)?p.replace(/\/(work|about)\/$/,"/sk/$1/"):p.replace(/\/?$/,"/")+"sk/")+location.hash);}else if(l==="en"&&isSk){location.replace(p.replace(/(^|\/)sk\//,"$1")+location.hash);}document.documentElement.lang=isSk?"sk":"en";}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=share1">
+<link rel="stylesheet" href="assets/style.css?v=sk1">
 <style id="intro-css">
 #intro{position:fixed;inset:0;z-index:200;background:#0d0e11;display:grid;place-items:center;pointer-events:none;animation:introOut .35s ease .72s forwards}
 html.intro-skip #intro,html:not(.js) #intro{display:none}
@@ -71,9 +71,9 @@ html.intro-skip #intro,html:not(.js) #intro{display:none}
     </nav>
     <div class="head-actions">
       <div class="lang-switch" role="group" aria-label="Language / Jazyk">
-        <button class="lang-btn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <a class="lang-btn on" href="./" hreflang="en" data-lang="en" aria-current="true">EN</a>
         <span class="lang-sep" aria-hidden="true">/</span>
-        <button class="lang-btn" type="button" data-lang="sk" aria-pressed="false">SK</button>
+        <a class="lang-btn" href="sk/" hreflang="sk" data-lang="sk">SK</a>
       </div>
       <a class="cta-head" href="mailto:al3hed3zzam@outlook.com" data-i18n="ctaHead">Get in touch</a>
     </div>
@@ -206,6 +206,6 @@ html.intro-skip #intro,html:not(.js) #intro{display:none}
   </div>
 </footer>
 
-<script src="assets/app.js?v=share1" defer></script>
+<script src="assets/app.js?v=sk1" defer></script>
 </body>
 </html>

@@ -3,7 +3,15 @@
   <url>
     <loc>https://ahdazzam.github.io/ff/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ahdazzam.github.io/ff/"/>
-    <xhtml:link rel="alternate" hreflang="sk" href="https://ahdazzam.github.io/ff/?lang=sk"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ahdazzam.github.io/ff/sk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahdazzam.github.io/ff/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ahdazzam.github.io/ff/sk/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahdazzam.github.io/ff/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ahdazzam.github.io/ff/sk/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ahdazzam.github.io/ff/"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
@@ -11,7 +19,15 @@
   <url>
     <loc>https://ahdazzam.github.io/ff/work/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ahdazzam.github.io/ff/work/"/>
-    <xhtml:link rel="alternate" hreflang="sk" href="https://ahdazzam.github.io/ff/work/?lang=sk"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ahdazzam.github.io/ff/sk/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahdazzam.github.io/ff/work/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahdazzam.github.io/ff/sk/work/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahdazzam.github.io/ff/work/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ahdazzam.github.io/ff/sk/work/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ahdazzam.github.io/ff/work/"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -19,7 +35,15 @@
   <url>
     <loc>https://ahdazzam.github.io/ff/about/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ahdazzam.github.io/ff/about/"/>
-    <xhtml:link rel="alternate" hreflang="sk" href="https://ahdazzam.github.io/ff/about/?lang=sk"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ahdazzam.github.io/ff/sk/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahdazzam.github.io/ff/about/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahdazzam.github.io/ff/sk/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahdazzam.github.io/ff/about/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ahdazzam.github.io/ff/sk/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ahdazzam.github.io/ff/about/"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

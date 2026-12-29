@@ -174,9 +174,10 @@ pr3t:"Stavané pre ľudí",pr3p:"Zrozumiteľné pre operátora, s menšími pres
     en:{pre:["Sense.","Model."],em:["Decide.","Move."]},
     sk:{pre:["Vnímať.","Modelovať."],em:["Rozhodnúť.","Hýbať sa."]}
   };
-  var langParam=new URLSearchParams(location.search).get("lang");
-  var storedLang=null;try{storedLang=localStorage.getItem("ahd-lang");}catch(e){}
-  var lang=(langParam==="sk"||langParam==="en")?langParam:((storedLang==="sk"||storedLang==="en")?storedLang:((navigator.language||"en").toLowerCase().indexOf("sk")===0?"sk":"en"));
+  // Language is determined by the path: English at /, Slovak at /sk/.
+  // The switcher links to the counterpart page; old ?lang= links are
+  // redirected by the inline head script.
+  var lang=/(^|\/)sk(\/|$)/.test(location.pathname)?"sk":"en";
   var currentFilter="all";
   var openNo="01";
 
@@ -204,7 +205,7 @@ pr3t:"Stavané pre ľudí",pr3p:"Zrozumiteľné pre operátora, s menšími pres
     document.querySelectorAll("[data-i18n-html]").forEach(function(el){
       var v=I18N[l][el.getAttribute("data-i18n-html")];if(v!=null)el.innerHTML=v;
     });
-    document.querySelectorAll("[data-cv-link]").forEach(function(el){var f=l==="sk"?"Ahd-Azzam-CV-SK.pdf":"Ahd-Azzam-CV.pdf";var prefix=el.getAttribute("href").indexOf("../")===0?"../cv/":"cv/";el.setAttribute("href",prefix+f);el.setAttribute("download",f);});
+    document.querySelectorAll("[data-cv-link]").forEach(function(el){var f=l==="sk"?"Ahd-Azzam-CV-SK.pdf":"Ahd-Azzam-CV.pdf";el.setAttribute("href",el.getAttribute("href").replace(/Ahd-Azzam-CV(-SK)?\.pdf/,f));el.setAttribute("download",f);});
     document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
       var v=I18N[l][el.getAttribute("data-i18n-ph")];if(v!=null)el.setAttribute("placeholder",v);
     });
@@ -219,7 +220,7 @@ pr3t:"Stavané pre ľudí",pr3p:"Zrozumiteľné pre operátora, s menšími pres
     document.querySelectorAll(".lang-btn").forEach(function(b){
       var on=b.getAttribute("data-lang")===l;
       b.classList.toggle("on",on);
-      b.setAttribute("aria-pressed",on);
+      if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
     });
     buildH1(l);
     render();
@@ -231,10 +232,11 @@ pr3t:"Stavané pre ľudí",pr3p:"Zrozumiteľné pre operátora, s menšími pres
     }
   }
 
+  // Switcher anchors navigate to the counterpart page; just remember
+  // the choice, the destination path sets the language.
   document.querySelectorAll(".lang-btn").forEach(function(b){
     b.addEventListener("click",function(){
-      var l=b.getAttribute("data-lang");
-      if(l!==lang){try{localStorage.setItem("ahd-lang",l);}catch(e){}applyLang(l,true);}
+      try{localStorage.setItem("ahd-lang",b.getAttribute("data-lang"));}catch(e){}
     });
   });
 
