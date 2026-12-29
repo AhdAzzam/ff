@@ -1538,18 +1538,20 @@ a.channel:hover .arr{transform:translate(3px,-3px)}
 .portrait-frame .nameplate{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);white-space:nowrap;border-radius:999px;border:1px solid var(--line)}
 .portrait-col .plate{margin-top:52px}
 </style>
-<style>/* header actions redesign — Get in touch + language */
+<style>/* header actions — language links and CTA as separate elements, no shared capsule */
 header{border-bottom:1px solid var(--line)}
 .bar{height:72px;gap:28px}
 header.scrolled .bar{height:62px}
-.head-actions{display:flex;align-items:center;gap:16px;flex:none;margin-left:auto}
+.head-actions{display:flex;align-items:center;gap:26px;flex:none;margin-left:auto}
 nav+.head-actions{margin-left:0}
-.head-sep{width:1px;height:26px;background:var(--line);flex:none}
-.lang-switch{height:50px;padding:3px;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:999px;overflow:visible}
-.lang-btn{min-width:50px;min-height:44px;padding:0 14px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.12em;color:var(--muted)}
-.lang-btn:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-.lang-btn.on{background:linear-gradient(120deg,var(--accent),#ff8a2a);color:#170b03}
-.lang-btn.on:hover{color:#170b03;background:linear-gradient(120deg,var(--accent),#ff8a2a)}
+.lang-switch{display:flex;align-items:center;gap:2px;height:auto;padding:0;background:transparent;border:none;border-radius:0;overflow:visible}
+.lang-btn{position:relative;min-width:44px;min-height:44px;padding:0 8px;border-radius:0;background:transparent;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--muted)}
+.lang-btn::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:2px;background:transparent;transition:background .2s}
+.lang-btn:hover{color:var(--ink);background:transparent}
+.lang-btn.on{background:transparent;color:var(--accent)}
+.lang-btn.on::after{background:var(--accent)}
+.lang-btn.on:hover{color:var(--accent);background:transparent}
+.lang-sep{color:var(--muted);font-family:var(--mono);font-size:12px;opacity:.55;user-select:none}
 .cta-head{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-size:13px;letter-spacing:.05em;box-shadow:0 10px 26px -12px rgba(255,90,20,.65)}
 .cta-head::after{content:"↗";margin-left:9px;font-size:14px;line-height:1;transition:transform .25s ease}
 .cta-head:hover::after{transform:translate(2px,-2px)}
@@ -1559,16 +1561,15 @@ nav+.head-actions{margin-left:0}
   header{padding:0}
   .bar{height:64px;gap:12px;padding:0 18px}
   header.scrolled .bar{height:60px}
-  .head-actions{gap:10px}
-  .head-sep{display:none}
-  .lang-switch{height:50px}
-  .lang-btn{min-width:48px;min-height:44px;padding:0 12px}
+  .head-actions{gap:16px}
+  .lang-switch{height:auto}
+  .lang-btn{min-width:44px;min-height:44px;padding:0 6px}
   .cta-head{display:inline-flex;min-height:48px;padding:0 18px;font-size:12px}
 }
 @media (max-width:560px){
   .brand-text{display:none}
   .bar{gap:10px;padding:0 14px}
-  .head-actions{gap:8px}
+  .head-actions{gap:12px}
   .cta-head{padding:0 16px;font-size:11.5px;letter-spacing:.04em}
   .cta-head::after{margin-left:6px}
 }
@@ -1594,9 +1595,9 @@ nav+.head-actions{margin-left:0}
     <div class="head-actions">
       <div class="lang-switch" role="group" aria-label="Language / Jazyk">
         <button class="lang-btn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
         <button class="lang-btn" type="button" data-lang="sk" aria-pressed="false">SK</button>
       </div>
-      <span class="head-sep" aria-hidden="true"></span>
       <a class="cta-head" href="#contact" data-i18n="ctaHead">Get in touch</a>
     </div>
   </div>
