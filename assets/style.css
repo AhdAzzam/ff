@@ -1798,3 +1798,9 @@ header .bar nav{display:flex;justify-self:center;align-items:center;gap:2px}
 .learn-grid .feat-card{min-height:0}
 @media(max-width:1000px){.learn-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.learn-grid{grid-template-columns:1fr}}
+
+.share-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:color .25s,border-color .25s,transform .25s}
+.share-btn svg{width:19px;height:19px}
+.share-btn:hover,.share-btn:focus-visible{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.share-copied{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.share-btn{transition:none}.share-btn:hover{transform:none}}
