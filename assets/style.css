@@ -1723,3 +1723,30 @@ body[data-page="contact"] .copy-btn.copied{animation:chipPop .45s cubic-bezier(.
 .foot-nav .foot-icon svg{width:20px;height:20px;display:block}
 .foot-nav .foot-icon:hover,.foot-nav .foot-icon:focus-visible{color:var(--accent);background:rgba(255,90,20,.1);transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){.foot-nav .foot-icon{transition:none}.foot-nav .foot-icon:hover{transform:none}}
+
+/* ===== Home effect + no-contact (2026-12-29): Home=signal loop, Work=blueprint, About=path ===== */
+.bottom-nav{grid-template-columns:repeat(3,1fr)!important}
+body[data-page="home"] .portrait-frame{position:relative}
+body[data-page="home"] .portrait-frame::before,body[data-page="home"] .portrait-frame::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(255,90,20,.55);pointer-events:none;animation:homeRing 3.2s ease-out infinite}
+body[data-page="home"] .portrait-frame::after{animation-delay:1.6s}
+@keyframes homeRing{0%{transform:scale(.96);opacity:.8}100%{transform:scale(1.14);opacity:0}}
+body[data-page="home"] .loop-steps>*{position:relative;transition:transform .35s cubic-bezier(.22,1,.36,1),color .3s}
+body[data-page="home"] .loop-steps>*::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;animation:homeStep 4.8s ease-in-out infinite}
+body[data-page="home"] .loop-steps>*:nth-child(2)::after{animation-delay:1.2s}
+body[data-page="home"] .loop-steps>*:nth-child(3)::after{animation-delay:2.4s}
+body[data-page="home"] .loop-steps>*:nth-child(4)::after{animation-delay:3.6s}
+@keyframes homeStep{0%,100%{transform:scaleX(0)}18%,55%{transform:scaleX(1)}75%{transform:scaleX(0)}}
+body[data-page="home"] .signal .sig-pulse{filter:drop-shadow(0 0 8px rgba(255,90,20,.9))}
+body[data-page="home"] .feat-grid{perspective:900px}
+body[data-page="home"] .feat-card{transform-style:preserve-3d;transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .45s}
+body[data-page="home"] .feat-card:hover,body[data-page="home"] .feat-card:focus-visible{transform:translateY(-6px) rotateX(3deg) rotateY(-3deg);border-color:var(--accent);box-shadow:0 18px 38px rgba(0,0,0,.5),0 0 0 1px rgba(255,90,20,.25)}
+body[data-page="home"] .feat-card .go{transition:transform .35s cubic-bezier(.34,1.56,.64,1),color .3s}
+body[data-page="home"] .feat-card:hover .go{transform:translateX(6px);color:var(--accent)}
+@media (max-width:700px){body[data-page="home"] .feat-card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){
+ body[data-page="home"] .portrait-frame::before,body[data-page="home"] .portrait-frame::after,body[data-page="home"] .loop-steps>*::after{animation:none}
+ body[data-page="home"] .portrait-frame::before{opacity:.35;transform:scale(1.03)}
+ body[data-page="home"] .portrait-frame::after{display:none}
+ body[data-page="home"] .feat-card,body[data-page="home"] .feat-card .go{transition:none}
+ body[data-page="home"] .feat-card:hover{transform:none}
+}
