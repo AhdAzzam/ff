@@ -1716,3 +1716,10 @@ body[data-page="contact"] .copy-btn.copied{animation:chipPop .45s cubic-bezier(.
  body[data-page="contact"] .fx-rings i{animation:none;opacity:.35;transform:scale(2.2)}
  body[data-page="about"] .skill.fx-in li::after{transform:scaleX(.32)}
 }
+
+/* footer social icons (2026-12-29) */
+.foot-social{display:inline-flex;align-items:center;gap:2px;margin-left:10px}
+.foot-nav .foot-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;border-radius:50%;color:var(--muted);transition:color .25s,transform .3s cubic-bezier(.34,1.56,.64,1),background .25s}
+.foot-nav .foot-icon svg{width:20px;height:20px;display:block}
+.foot-nav .foot-icon:hover,.foot-nav .foot-icon:focus-visible{color:var(--accent);background:rgba(255,90,20,.1);transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.foot-nav .foot-icon{transition:none}.foot-nav .foot-icon:hover{transform:none}}
