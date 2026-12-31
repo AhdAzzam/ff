@@ -7,11 +7,11 @@
 
   var I18N={
     en:{
-      featKicker:"Featured work",featTitle:"Featured <em>work</em>",featSide:"Three of five documented projects. Full list, drawings and files on the Work page.",whatTitle:"What I <em>do</em>",whatSide:"Documented work first. Everything else is marked as studying.",do1t:"CAD & technical drawing",do1p:"Parts and assemblies modelled in CATIA, issued as dimensioned drawings.",do2t:"Numerical modelling",do2p:"Motion modelled and solved numerically — Euler, Heun and RK4 in Wolfram Mathematica.",do3t:"Mathematics tutoring",do3p:"Tutoring alongside my degree, in Bratislava and online.",homeExpTitle:"Experience <em>snapshot</em>",homeExpSide:"Study, work and teaching — the full story is on the About page.",exp1w:"2025 — 2028",exp1t:"B.Sc. Automation & Process Engineering",exp1p:"AIPS programme, Bratislava. In progress.",exp2w:"Alongside the degree",exp2t:"Part-time work & mathematics tutoring",exp2p:"Customer-facing work alongside studies; tutoring mathematics.",exp3w:"Next",exp3t:"Internship / student role",exp3p:"Looking for a first step into automation or industrial software.",homeExpGo:"More about me ↗",
+      featTitle:"Featured work",featSide:"Three of five documented projects. Full list, drawings and files on the Work page.",whatTitle:"What I do",whatSide:"Documented work first. Everything else is marked as studying.",do1t:"CAD & technical drawing",do1p:"Parts and assemblies modelled in CATIA, issued as dimensioned drawings.",do2t:"Numerical modelling",do2p:"Motion modelled and solved numerically — Euler, Heun and RK4 in Wolfram Mathematica.",do3t:"Mathematics tutoring",do3p:"Tutoring alongside my degree, in Bratislava and online.",homeExpTitle:"Experience snapshot",homeExpSide:"Study, work and teaching — the full story is on the About page.",exp1w:"2025 — 2028",exp1t:"B.Sc. Automation & Process Engineering",exp1p:"AIPS programme, Bratislava. In progress.",exp2w:"Alongside the degree",exp2t:"Part-time work & mathematics tutoring",exp2p:"Customer-facing work alongside studies; tutoring mathematics.",exp3w:"Next",exp3t:"Internship / student role",exp3p:"Looking for a first step into automation or industrial software.",homeExpGo:"More about me ↗",
       feat1t:"Numerical solution of vertical drone flight dynamics",feat1p:"Euler, Heun and RK4 in Wolfram Mathematica. RK4 max height error 0.004 m.",
       feat2t:"CATIA assembly drawing",feat2p:"Shaft, key and pulley together, with bill of materials. Revised & issued.",
       feat3t:"CATIA shaft design",feat3p:"Mechanical shaft modelled in CATIA, issued as a dimensioned drawing.",
-      featGo:"View work ↗",learnTitle:"Now <em>learning</em>",learnSide:"In progress — not documented work yet.",learnTag:"Studying",learn1p:"Industrial control basics — logic, HMI and process visualisation.",learn2p:"Numerical work and simulation for engineering problems.",learn3p:"Scripting and automation for study and small tools.",learn4t:"German",learn4p:"Learning German alongside Arabic, English and Slovak.",shareLabel:"Share this page",shareCopied:"Copied",igTitle:"Latest on <em>Instagram</em>",ctaBandTitle:"Open to internships & <em>student roles.</em>",ctaBandBtn:"Get in touch",
+      featGo:"View work ↗",learnTitle:"Now learning",learnSide:"In progress — not documented work yet.",learnTag:"Studying",learn1p:"Industrial control basics — logic, HMI and process visualisation.",learn2p:"Numerical work and simulation for engineering problems.",learn3p:"Scripting and automation for study and small tools.",learn4t:"German",learn4p:"Learning German alongside Arabic, English and Slovak.",shareLabel:"Share this page",shareCopied:"Copied",igTitle:"Latest on Instagram",ctaBandTitle:"Open to internships & student roles.",ctaBandBtn:"Get in touch",
       titleWork:"Work — Ahd Azzam",descWork:"Selected work by Ahd Azzam: numerical drone flight dynamics and four CATIA designs, with drawings and files.",
       titleAbout:"About — Ahd Azzam",descAbout:"About Ahd Azzam, automation engineering student in Bratislava: experience, toolkit and languages.",
       titleContact:"Contact — Ahd Azzam",descContact:"Contact Ahd Azzam — internships, student roles and mathematics tutoring in Bratislava.",
@@ -20,18 +20,18 @@
       brandAria:"Ahd Azzam, home",brandSub:"Automation · Bratislava",navAria:"Sections",
       navHome:"Home",navAbout:"About",navSkills:"Skills",navProjects:"Work",navPath:"Path",navContact:"Contact",
       ctaHead:"Get in touch",
-      heroEyebrow:"Automation engineering student",
+      
       lede:"I’m <b>Ahd Azzam</b> — automation engineering student in Bratislava. I design in <b>CATIA</b>, model numerically in <b>Wolfram Mathematica</b>, and teach mathematics.",loop1:"Sense",loop2:"Model",loop3:"Decide",loop4:"Move",
       btnProjects:'View my work <span aria-hidden="true">→</span>',btnAbout:"About me",btnCV:'Download CV <span aria-hidden="true">↓</span>',
       status:'<span class="dot"></span> Open to internships & student roles',
       portraitAlt:"Portrait of Ahd Azzam",
       plateField:"Field",plateFieldV:"Automation & process engineering",
       plateBased:"Based in",plateBasedV:"Bratislava, Slovakia",
-      plateFocus:"Focus",plateFocusV:"CATIA · Numerical modelling",
+      plateFocus:"Focus",plateFocusV:"CATIA / Numerical modelling",
       plateAlso:"Also",plateAlsoV:"Mathematics tutor",
       scanCycle:"Scan cycle →",stripAria:"Tools I work with",
       stripNumerical:"Numerical methods<i>▪</i>",
-      aboutTitle:"About <em>me</em>",
+      aboutTitle:"About me",
       aboutSide:"Automation student in Bratislava. Still studying — already modelling, computing, documenting.",
       aboutP1:"I study automation and process engineering in Bratislava: how machines sense, decide and move. What I build, I document — dimensioned drawings, numerical models, checked results.",
       aboutP2:"Alongside my studies I work part-time and <b>teach mathematics</b>. My documented work so far is CATIA design and numerical modelling; control, embedded and programming topics are in progress and marked as studying below.",
@@ -53,11 +53,11 @@
       sk3t:"Embedded & hardware",sk3p:"Devices that sense the physical world.",
       sk3l1:"Arduino / ESP32 <span>Studying</span>",sk3l2:"Sensors & actuators <span>Studying</span>",
       sk3l3:"MQTT / IIoT <span>Studying</span>",sk3l4:"Telemetry dashboards <span>Studying</span>",
-      projTitle:"<em>Projects</em>",
+      projTitle:"Projects",
       projSide:"Five documented projects: one numerical study and four CATIA designs. Open a project for details, specs and files.",
       filterAria:"Filter projects",chipAll:"All",chipNum:"Numerical methods",chipCad:"CAD & drawing",
       projShowing:"{a} of {b}",outcome:"Outcome",viewPdf:"Drawing (PDF) ↗",
-      pathTitle:"Experience & <em>education</em>",
+      pathTitle:"Experience & education",
       pathSide:"What I have done so far, and the next step.",
       tl1when:"2025 — 2028 · In progress",tl1t:"B.Sc. Automation & Process / Machine Information Engineering",
       tl1p:"AIPS programme in Bratislava; expected graduation 2028.",
@@ -67,7 +67,7 @@
       tl3p:"An internship or student role in automation or industrial software.",
       stat1:"Documented projects",stat2:"CATIA drawings issued",stat3:"Expected graduation",
       contactTitle:"Contact",contactSide:"Based in Bratislava. Open to internships, student roles and tutoring.",
-      contactBig:"Get in <em>touch.</em>",
+      contactBig:"Get in touch.",
       contactIntro:"For an internship, a student role, a project or mathematics tutoring — email is fastest. I reply personally.",availK:"Availability",availV:"Open to internships & student roles",
       chEmail:"Email",copy:"Copy",copied:"Copied ✓",chBased:"Based in",chBasedV:"Bratislava, Slovakia",
       formTitle:"Write to me",formDesc:"Opens your mail app with the message ready.",
@@ -77,8 +77,8 @@
       compose:'Compose email <span aria-hidden="true">↗</span>',
       accentAria:"Accent colour",paletteBtn:"Menu",palettePh:"Jump to a section, switch language…",
       scrollCue:"Scroll",
-      maniKicker:"Working principle",
-      maniQuote:"Discipline is a control loop: <em>measure, adjust, repeat.</em>",
+      
+      maniQuote:"Discipline is a control loop: measure, adjust, repeat.",
       maniP:"Never open-loop, never guessing when I can measure.",
       toTop:"Back to top",skip:"Skip to content",paletteAria:"Command palette",palEmpty:"No matches — try “projects” or “contact”.",formOpening:"Opening your mail app with the message ready…",copyFail:"Copy failed — long-press the address",
       palGo:"Go to",palAction:"Action",palCopyEmail:"Copy my email",palLang:"Switch language / Jazyk",
@@ -88,11 +88,11 @@
       footRole:"Automation & process engineering student · Bratislava",footBuilt:"Designed and built by me",footNav:"Navigate",footConnect:"Connect"
     },
     sk:{
-      featKicker:"Vybrané práce",featTitle:"Vybrané <em>práce</em>",featSide:"Tri z piatich zdokumentovaných projektov. Celý zoznam, výkresy a súbory sú na stránke Práce.",whatTitle:"Čomu sa <em>venujem</em>",whatSide:"Najprv zdokumentovaná práca. Ostatné je označené ako štúdium.",do1t:"CAD a technické kreslenie",do1p:"Súčiastky a zostavy vymodelované v CATIA, vydané ako kótované výkresy.",do2t:"Numerické modelovanie",do2p:"Pohyb modelovaný a riešený numericky — Euler, Heun a RK4 vo Wolfram Mathematica.",do3t:"Doučovanie matematiky",do3p:"Doučovanie popri štúdiu, v Bratislave aj online.",homeExpTitle:"Skúsenosti v <em>skratke</em>",homeExpSide:"Štúdium, práca a učenie — celý príbeh je na stránke O mne.",exp1w:"2025 — 2028",exp1t:"Bc. Automatizácia a procesné inžinierstvo",exp1p:"Program AIPS, Bratislava. Prebieha.",exp2w:"Popri štúdiu",exp2t:"Práca na čiastočný úväzok a doučovanie",exp2p:"Práca so zákazníkmi popri štúdiu; doučovanie matematiky.",exp3w:"Ďalej",exp3t:"Stáž / študentská pozícia",exp3p:"Hľadám prvý krok do automatizácie alebo priemyselného softvéru.",homeExpGo:"Viac o mne ↗",
+      featTitle:"Vybrané práce",featSide:"Tri z piatich zdokumentovaných projektov. Celý zoznam, výkresy a súbory sú na stránke Práce.",whatTitle:"Čomu sa venujem",whatSide:"Najprv zdokumentovaná práca. Ostatné je označené ako štúdium.",do1t:"CAD a technické kreslenie",do1p:"Súčiastky a zostavy vymodelované v CATIA, vydané ako kótované výkresy.",do2t:"Numerické modelovanie",do2p:"Pohyb modelovaný a riešený numericky — Euler, Heun a RK4 vo Wolfram Mathematica.",do3t:"Doučovanie matematiky",do3p:"Doučovanie popri štúdiu, v Bratislave aj online.",homeExpTitle:"Skúsenosti v skratke",homeExpSide:"Štúdium, práca a učenie — celý príbeh je na stránke O mne.",exp1w:"2025 — 2028",exp1t:"Bc. Automatizácia a procesné inžinierstvo",exp1p:"Program AIPS, Bratislava. Prebieha.",exp2w:"Popri štúdiu",exp2t:"Práca na čiastočný úväzok a doučovanie",exp2p:"Práca so zákazníkmi popri štúdiu; doučovanie matematiky.",exp3w:"Ďalej",exp3t:"Stáž / študentská pozícia",exp3p:"Hľadám prvý krok do automatizácie alebo priemyselného softvéru.",homeExpGo:"Viac o mne ↗",
       feat1t:"Numerické riešenie dynamiky letu drona",feat1p:"Euler, Heun a RK4 vo Wolfram Mathematica. Max. chyba výšky RK4 0,004 m.",
       feat2t:"Zostavný výkres v CATIA",feat2p:"Hriadeľ, pero a remenica spolu s kusovníkom. Revidované a vydané.",
       feat3t:"Návrh hriadeľa v CATIA",feat3p:"Mechanický hriadeľ vymodelovaný v CATIA, vydaný ako kótovaný výkres.",
-      featGo:"Zobraziť práce ↗",learnTitle:"Práve sa <em>učím</em>",learnSide:"Prebieha — zatiaľ nie zdokumentovaná práca.",learnTag:"Študujem",learn1p:"Základy priemyselného riadenia — logika, HMI a vizualizácia procesov.",learn2p:"Numerická práca a simulácie pre inžinierske úlohy.",learn3p:"Skriptovanie a automatizácia pre štúdium a malé nástroje.",learn4t:"Nemčina",learn4p:"Učím sa nemčinu popri arabčine, angličtine a slovenčine.",shareLabel:"Zdieľať túto stránku",shareCopied:"Skopírované",igTitle:"Najnovšie na <em>Instagrame</em>",ctaBandTitle:"Otvorený stážam a <em>študentským pozíciám.</em>",ctaBandBtn:"Kontaktovať",
+      featGo:"Zobraziť práce ↗",learnTitle:"Práve sa učím",learnSide:"Prebieha — zatiaľ nie zdokumentovaná práca.",learnTag:"Študujem",learn1p:"Základy priemyselného riadenia — logika, HMI a vizualizácia procesov.",learn2p:"Numerická práca a simulácie pre inžinierske úlohy.",learn3p:"Skriptovanie a automatizácia pre štúdium a malé nástroje.",learn4t:"Nemčina",learn4p:"Učím sa nemčinu popri arabčine, angličtine a slovenčine.",shareLabel:"Zdieľať túto stránku",shareCopied:"Skopírované",igTitle:"Najnovšie na Instagrame",ctaBandTitle:"Otvorený stážam a študentským pozíciám.",ctaBandBtn:"Kontaktovať",
       titleWork:"Práce — Ahd Azzam",descWork:"Vybrané práce Ahda Azzama: numerická dynamika letu drona a štyri návrhy v CATIA, s výkresmi a súbormi.",
       titleAbout:"O mne — Ahd Azzam",descAbout:"O Ahdovi Azzamovi, študentovi automatizácie v Bratislave: skúsenosti, nástroje a jazyky.",
       titleContact:"Kontakt — Ahd Azzam",descContact:"Kontaktujte Ahda Azzama — stáže, študentské pozície a doučovanie matematiky v Bratislave.",
@@ -101,18 +101,18 @@
       brandAria:"Ahd Azzam, domov",brandSub:"Automatizácia · Bratislava",navAria:"Sekcie",
       navHome:"Domov",navAbout:"O mne",navSkills:"Zručnosti",navProjects:"Práce",navPath:"Cesta",navContact:"Kontakt",
       ctaHead:"Napíšte mi",
-      heroEyebrow:"Študent automatizácie a informatizácie",
+      
       lede:"Som <b>Ahd Azzam</b> — študent automatizácie v Bratislave. Navrhujem v <b>CATIA</b>, numericky modelujem vo <b>Wolfram Mathematica</b> a doučujem matematiku.",loop1:"Vnímať",loop2:"Modelovať",loop3:"Rozhodnúť",loop4:"Pohyb",
       btnProjects:'Moje projekty <span aria-hidden="true">↓</span>',btnAbout:"O mne",btnCV:'Stiahnuť životopis <span aria-hidden="true">↓</span>',
       status:'<span class="dot"></span> Hľadám stáž / študentskú pozíciu',
       portraitAlt:"Portrét Ahda Azzama",
       plateField:"Oblasť",plateFieldV:"Automatizácia a procesné inžinierstvo",
       plateBased:"Pôsobím v",plateBasedV:"Bratislava, Slovensko",
-      plateFocus:"Zameranie",plateFocusV:"CATIA · Numerické modelovanie",
+      plateFocus:"Zameranie",plateFocusV:"CATIA / Numerické modelovanie",
       plateAlso:"Okrem toho",plateAlsoV:"Doučujem matematiku",
       scanCycle:"Skenovací cyklus →",stripAria:"Nástroje, s ktorými pracujem",
       stripNumerical:"Numerické metódy<i>▪</i>",
-      aboutTitle:"O <em>mne</em>",
+      aboutTitle:"O mne",
       aboutSide:"Študent automatizácie v Bratislave. Stále študujem — už modelujem, počítam a dokumentujem.",
       aboutP1:"Študujem automatizáciu a procesné inžinierstvo v Bratislave: ako stroje snímajú, rozhodujú a pohybujú sa. Čo vytvorím, to dokumentujem — kótované výkresy, numerické modely, overené výsledky.",
       aboutP2:"Popri štúdiu pracujem na čiastočný úväzok a <b>doučujem matematiku</b>. Moja zdokumentovaná práca je zatiaľ návrh v CATIA a numerické modelovanie; riadenie, vstavané systémy a programovanie prebiehajú a nižšie sú označené ako štúdium.",
@@ -134,11 +134,11 @@ pr3t:"Stavané pre ľudí",pr3p:"Zrozumiteľné pre operátora, s menšími pres
       sk3t:"Vstavané systémy a hardvér",sk3p:"Zariadenia, ktoré snímajú fyzický svet.",
       sk3l1:"Arduino / ESP32 <span>Študujem</span>",sk3l2:"Senzory a akčné členy <span>Študujem</span>",
       sk3l3:"MQTT / IIoT <span>Študujem</span>",sk3l4:"Dashboardy telemetrie <span>Študujem</span>",
-      projTitle:"<em>Projekty</em>",
+      projTitle:"Projekty",
       projSide:"Päť zdokumentovaných projektov: jedna numerická štúdia a štyri návrhy v CATIA. Otvorte projekt pre detaily, parametre a súbory.",
       filterAria:"Filtrovať projekty",chipAll:"Všetky",chipNum:"Numerické metódy",chipCad:"CAD a kreslenie",
       projShowing:"{a} z {b}",outcome:"Výsledok",viewPdf:"Výkres (PDF) ↗",
-      pathTitle:"Skúsenosti a <em>vzdelanie</em>",
+      pathTitle:"Skúsenosti a vzdelanie",
       pathSide:"Čo som doteraz robil a aký je ďalší krok.",
       tl1when:"2025 — 2028 · Prebieha",tl1t:"Bc. Automatizácia a informatizácia strojov a procesov",
       tl1p:"Program AIPS v Bratislave; očakávané ukončenie v roku 2028.",
@@ -148,7 +148,7 @@ pr3t:"Stavané pre ľudí",pr3p:"Zrozumiteľné pre operátora, s menšími pres
       tl3p:"Stáž alebo študentská pozícia v automatizácii či priemyselnom softvéri.",
       stat1:"Zdokumentovaných projektov",stat2:"Vydaných výkresov CATIA",stat3:"Očakávané ukončenie štúdia",
       contactTitle:"Kontakt",contactSide:"Pôsobím v Bratislave. Otvorený stážam, študentským pozíciám a doučovaniu.",
-      contactBig:"Napíšte <em>mi.</em>",
+      contactBig:"Napíšte mi.",
       contactIntro:"Stáž, študentská pozícia, projekt alebo doučovanie matematiky — najrýchlejšie e-mailom. Odpovedám osobne.",availK:"Dostupnosť",availV:"Otvorený stážam a študentským pozíciám",
       chEmail:"E-mail",copy:"Kopírovať",copied:"Skopírované ✓",chBased:"Pôsobím v",chBasedV:"Bratislava, Slovensko",
       formTitle:"Napíšte mi",formDesc:"Otvorí e-mailovú aplikáciu so správou pripravenou na odoslanie.",
@@ -158,8 +158,8 @@ pr3t:"Stavané pre ľudí",pr3p:"Zrozumiteľné pre operátora, s menšími pres
       compose:'Napísať e-mail <span aria-hidden="true">↗</span>',
       accentAria:"Farba akcentu",paletteBtn:"Menu",palettePh:"Prejsť na sekciu, zmeniť jazyk…",
       scrollCue:"Posúvajte",
-      maniKicker:"Pracovný princíp",
-      maniQuote:"Disciplína je regulačná slučka: <em>merať, upraviť, opakovať.</em>",
+      
+      maniQuote:"Disciplína je regulačná slučka: merať, upraviť, opakovať.",
       maniP:"Nikdy v otvorenej slučke, nikdy hádať, keď môžem merať.",
       toTop:"Späť hore",skip:"Preskočiť na obsah",paletteAria:"Paleta príkazov",palEmpty:"Žiadne zhody — skúste „projekty“ alebo „kontakt“.",formOpening:"Otváram vašu e-mailovú aplikáciu so správou…",copyFail:"Kopírovanie zlyhalo — podržte adresu",
       palGo:"Prejsť na",palAction:"Akcia",palCopyEmail:"Kopírovať môj e-mail",palLang:"Switch language / Jazyk",
@@ -171,8 +171,8 @@ pr3t:"Stavané pre ľudí",pr3p:"Zrozumiteľné pre operátora, s menšími pres
   };
 
   var H1WORDS={
-    en:{pre:["Sense.","Model."],em:["Decide.","Move."]},
-    sk:{pre:["Vnímať.","Modelovať."],em:["Rozhodnúť.","Hýbať sa."]}
+    en:"Systems that sense, model, decide and move.",
+    sk:"Systémy, ktoré snímajú, modelujú, rozhodujú a pohybujú sa."
   };
   // Language is determined by the path: English at /, Slovak at /sk/.
   // The switcher links to the counterpart page; old ?lang= links are
@@ -183,27 +183,21 @@ pr3t:"Stavané pre ľudí",pr3p:"Zrozumiteľné pre operátora, s menšími pres
 
   /* Hero headline reveal, React Bits "BlurText" style adapted to vanilla:
      each letter resolves out of a blur, staggered left to right.
-     The accent words keep one continuous orange gradient across letters
-     via --gp (each letter's slice of the gradient). */
+     Plain sentence, one solid colour. */
   function buildH1(l){
-    var h=H1WORDS[l],d=0.12,emTotal=h.em.join("").replace(/ /g,"").length,emSeen=0;
-    function w(word,accent){
+    var text=H1WORDS[l],d=0.12;
+    var html=text.split(" ").map(function(word){
       var chars=Array.from(word).map(function(c){
-        if(c===" ")return " ";
         var delay=d;d+=0.022;
-        var gp=accent?'--gp:'+(emTotal>1?Math.round(emSeen/(emTotal-1)*100):0)+'%;':"";
-        if(accent)emSeen++;
-        return '<span class="ch" style="--cd:'+delay.toFixed(3)+'s;'+gp+'">'+c+"</span>";
+        return '<span class="ch" style="--cd:'+delay.toFixed(3)+'s;">'+c+"</span>";
       }).join("");
       d+=0.045;
       return '<span class="w" aria-hidden="true">'+chars+"</span>";
-    }
-    var pre=h.pre.map(function(word){return w(word,false);}).join(" ");
-    var em=h.em.map(function(word){return w(word,true);}).join(" ");
+    }).join(" ");
     var ht=document.getElementById("heroTitle");
     if(ht){
-      ht.setAttribute("aria-label",h.pre.concat(h.em).join(" "));
-      ht.innerHTML=pre+" <em>"+em+"</em>";
+      ht.setAttribute("aria-label",text);
+      ht.innerHTML=html;
     }
   }
 
