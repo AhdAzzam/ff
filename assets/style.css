@@ -1807,3 +1807,30 @@ header .bar nav{display:flex;justify-self:center;align-items:center;gap:2px}
 
 /* Language switcher links (EN / SK counterpart pages) */
 a.lang-btn{display:inline-grid;place-items:center;text-decoration:none}
+
+/* ===== Hero BlurText reveal (2026-12-31) =====
+   One React Bits-style effect, adapted to vanilla CSS/JS (buildH1 splits
+   the headline into letters): letters resolve out of a blur in sequence,
+   rising into place. Identity, layout and every other effect unchanged.
+   The word wrappers no longer clip, so the blur can breathe. */
+h1 .w{overflow:visible;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}
+h1 .w>span.ch{display:inline-block;--hb:12px;opacity:0;
+  filter:blur(var(--hb));transform:translate3d(0,.34em,0) rotate(1.6deg);
+  animation:blurChar .65s var(--ease-out,cubic-bezier(.22,1,.36,1)) both;
+  animation-delay:var(--cd,0s)}
+h1 em .w>span.ch{background:linear-gradient(92deg,var(--accent) 5%,#ffb03a 95%);
+  background-size:1400% 100%;background-position:var(--gp,0%) 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent}
+@keyframes blurChar{
+  0%{opacity:0;filter:blur(var(--hb));transform:translate3d(0,.34em,0) rotate(1.6deg)}
+  55%{opacity:1;filter:blur(calc(var(--hb)*.32))}
+  100%{opacity:1;filter:blur(0);transform:translate3d(0,0,0) rotate(0deg)}
+}
+@media (max-width:700px){h1 .w>span.ch{--hb:7px}}
+@media (prefers-reduced-motion:reduce){
+  h1 .w>span.ch{opacity:1;filter:none;transform:none;animation:none}
+}
+@media print{
+  h1 .w>span.ch{opacity:1;filter:none;transform:none}
+}

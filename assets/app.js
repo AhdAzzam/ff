@@ -181,13 +181,30 @@ pr3t:"Stavané pre ľudí",pr3p:"Zrozumiteľné pre operátora, s menšími pres
   var currentFilter="all";
   var openNo="01";
 
+  /* Hero headline reveal, React Bits "BlurText" style adapted to vanilla:
+     each letter resolves out of a blur, staggered left to right.
+     The accent words keep one continuous orange gradient across letters
+     via --gp (each letter's slice of the gradient). */
   function buildH1(l){
-    var h=H1WORDS[l],d=0.08;
-    function w(word,delay){return '<span class="w"><span style="--wd:'+delay.toFixed(2)+'s">'+word+"</span></span>";}
-    var pre=h.pre.map(function(word){var out=w(word,d);d+=0.08;return out;}).join(" ");
-    d+=0.06;
-    var em=h.em.map(function(word){var out=w(word,d);d+=0.08;return out;}).join(" ");
-    var ht=document.getElementById("heroTitle");if(ht)ht.innerHTML=pre+" <em>"+em+"</em>";
+    var h=H1WORDS[l],d=0.12,emTotal=h.em.join("").replace(/ /g,"").length,emSeen=0;
+    function w(word,accent){
+      var chars=Array.from(word).map(function(c){
+        if(c===" ")return " ";
+        var delay=d;d+=0.022;
+        var gp=accent?'--gp:'+(emTotal>1?Math.round(emSeen/(emTotal-1)*100):0)+'%;':"";
+        if(accent)emSeen++;
+        return '<span class="ch" style="--cd:'+delay.toFixed(3)+'s;'+gp+'">'+c+"</span>";
+      }).join("");
+      d+=0.045;
+      return '<span class="w" aria-hidden="true">'+chars+"</span>";
+    }
+    var pre=h.pre.map(function(word){return w(word,false);}).join(" ");
+    var em=h.em.map(function(word){return w(word,true);}).join(" ");
+    var ht=document.getElementById("heroTitle");
+    if(ht){
+      ht.setAttribute("aria-label",h.pre.concat(h.em).join(" "));
+      ht.innerHTML=pre+" <em>"+em+"</em>";
+    }
   }
 
   function applyLang(l,animate){
