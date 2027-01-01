@@ -1,5 +1,5 @@
 const typewriter = document.querySelector('#typewriter');
-const phrases = ['PLC & embedded systems', 'MATLAB / Python development', 'smart manufacturing'];
+const phrases = ['CATIA & technical drawing', 'MATLAB / Python development', 'smart manufacturing'];
 let phraseIndex = 0;
 let characterIndex = 0;
 let deleting = false;
